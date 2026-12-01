@@ -137,10 +137,12 @@ const CATS = [
   { id: 'duels', name: 'Duels', icon: '<path d="M3 3l8.5 8.5M3 3h2.6M3 3v2.6M17 3l-8.5 8.5M17 3h-2.6M17 3v2.6M10.5 13.5l3-3M13 13l3 3M9.5 13.5l-3-3M7 13l-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' },
   { id: 'v4', name: '4v4', icon: '<circle cx="5" cy="6.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="6.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 15c.4-2.4 1.8-3.8 3.5-3.8s3.1 1.4 3.5 3.8M11.5 15c.4-2.4 1.8-3.8 3.5-3.8s3.1 1.4 3.5 3.8M10 3v14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' },
   { id: 'dream', name: 'Dream maps', icon: '<path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>' },
-  { id: 'event', name: 'Event maps', icon: '<path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>' },
-  { id: 'other', name: 'Other maps', icon: '<path d="M1.5 5v12.5l5.5-3 6 3 5.5-3V2l-5.5 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 2v12.5M13 5v12.5" stroke="currentColor" stroke-width="1.5"/>' }
+  { id: 'event', group: 'more', name: 'Event maps', icon: '<path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>' },
+  { id: 'other', group: 'more', name: 'Other maps', icon: '<path d="M1.5 5v12.5l5.5-3 6 3 5.5-3V2l-5.5 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 2v12.5M13 5v12.5" stroke="currentColor" stroke-width="1.5"/>' }
 ]
 // The buttons above the grid (Milo 2026-11-11): All, In rotation, Out of rotation, Still needed.
+// Duels, 4v4 and Dreams maps aren't on the rotation list (Milo 2026-12-01): no rotation buttons or labels there.
+const NO_ROTATION = new Set(['duels', 'v4', 'dream'])
 const HAVES = { all: 'All maps', rot: 'In rotation', out: 'Out of rotation', need: 'Still needed' }
 const MAP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg>'
 
@@ -214,10 +216,14 @@ async function showList () {
         : e.have === 'need'
   const rail = $('rail')
   for (const c of CATS) {
+    // The rail lists modes; Event and Other maps sit under their own label (Milo 2026-12-01).
+    if (c.group === 'more' && !rail.querySelector('.rail-more')) {
+      const l = document.createElement('p'); l.className = 'rail-label rail-more'; l.textContent = 'More'; rail.appendChild(l)
+    }
     const b = document.createElement('button')
     b.type = 'button'; b.className = 'cat'; b.dataset.cat = c.id
     b.innerHTML = `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true">${c.icon}</svg><span>${c.name}</span><span class="n"></span>`
-    b.onclick = () => { state.cat = c.id; render() }
+    b.onclick = () => { state.cat = c.id; if (NO_ROTATION.has(c.id)) state.have = 'all'; render() }
     rail.appendChild(b)
   }
   for (const b of document.querySelectorAll('#haveSeg button')) b.onclick = () => { state.have = b.dataset.h; render() }
@@ -255,7 +261,7 @@ async function showList () {
     const sub = document.createElement('span'); sub.className = 'sub'
     const kind = document.createElement('span'); kind.textContent = CATS.find(c => c.id === e.cat).name.replace(/ maps$/, '')
     const st = document.createElement('span')
-    if (e.map && e.map.stats && !e.map.stats.complete) { st.className = 'st maybe'; st.textContent = 'Edges unsure'; st.title = 'Parts of it were only seen after the start. Another game on it fixes that.' } else if (!e.r) { st.className = 'st unseen'; st.textContent = 'Not on the list' } else if (e.r.in) { st.className = 'st sure'; st.textContent = e.r.season ? 'On now' : 'In rotation' } else { st.className = 'st unseen'; st.textContent = 'Out of rotation' }
+    if (e.cat === 'duels') { st.hidden = true } else if (e.map && e.map.stats && !e.map.stats.complete) { st.className = 'st maybe'; st.textContent = 'Edges unsure'; st.title = 'Parts of it were only seen after the start. Another game on it fixes that.' } else if (NO_ROTATION.has(e.cat)) { st.hidden = true } else if (!e.r) { st.className = 'st unseen'; st.textContent = 'Not on the list' } else if (e.r.in) { st.className = 'st sure'; st.textContent = e.r.season ? 'On now' : 'In rotation' } else { st.className = 'st unseen'; st.textContent = 'Out of rotation' }
     sub.append(kind, st)
     meta.append(nm, sub)
     a.append(thumb, meta)
@@ -270,6 +276,9 @@ async function showList () {
       b.hidden = !n && b.dataset.cat !== 'all' && b.dataset.cat !== state.cat
     }
     for (const b of document.querySelectorAll('#haveSeg button')) b.setAttribute('aria-pressed', String(b.dataset.h === state.have))
+    $('haveSeg').hidden = NO_ROTATION.has(state.cat)
+    const more = rail.querySelector('.rail-more')
+    if (more) more.hidden = ![...rail.querySelectorAll('.cat')].some(b => !b.hidden && CATS.find(c => c.id === b.dataset.cat).group === 'more')
     const cat = CATS.find(c => c.id === state.cat)
     $('heading').textContent = state.cat === 'all' ? HAVES[state.have] : cat.name
     const shown = entries
@@ -320,7 +329,8 @@ async function showMap (map, rotationP) {
     a.href = credit.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = credit.name
     $('atMapSub').append(' · Map from ', a)
   }
-  $('atMapWarn').hidden = !(h.stats && !h.stats.complete)
+  const duelsOnly = (h.modes || []).length > 0 && h.modes.every(isDuels)
+  $('atMapWarn').hidden = duelsOnly || !(h.stats && !h.stats.complete)
   document.title = h.name + ' · Prism Atlas'
 
   setStatus('Drawing the map…', { progress: 0 })

@@ -140,6 +140,7 @@
   .layout { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: start; }
   .rail { position: sticky; top: 18px; display: flex; flex-direction: column; gap: 2px; }
   .rail-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 0 0 8px 10px; }
+  .rail-label.rail-more { margin-top: 18px; }
   .cat { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; padding: 9px 10px; border-radius: var(--r-s); cursor: pointer; color: var(--dim); font-size: 14.5px; transition: background .15s, color .15s; }
   .cat:hover { background: var(--panel); color: var(--text); }
   .cat[aria-pressed="true"] { background: var(--panel-2); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
@@ -376,7 +377,7 @@
   </div>
 
   <div class="layout">
-    <nav class="rail" id="rail" aria-label="Categories"><p class="rail-label">Categories</p></nav>
+    <nav class="rail" id="rail" aria-label="Modes"><p class="rail-label">Modes</p></nav>
     <main>
       <div class="bar">
         <h2 id="heading">All maps</h2>
@@ -478,7 +479,7 @@
     new MutationObserver(letters).observe(grid, { childList: true })
   })()
 </script>
-<script src="replay/atlas.js?v=2026-12-01a"></script><!-- bump v with every atlas.js build, so a cached page never runs a newer script -->
+<script src="replay/atlas.js?v=2026-12-01b"></script><!-- bump v with every atlas.js build, so a cached page never runs a newer script -->
 <script src="bg/backgrounds.js?v=1" defer></script>
 <script src="seasonal/northpole.js?v=1"></script>
 </body>

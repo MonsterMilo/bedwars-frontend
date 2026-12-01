@@ -158,7 +158,7 @@ function Review() {
       <div class="plug-grid">
         {list.map(s => (
           <PluginCard key={s.id} p={s}>
-            <p class="faint small">Sent {ago(s.submittedAt)}{s.contact ? ` · ${s.contact}` : ''}</p>
+            <p class="faint small">Sent {ago(Date.parse(s.submittedAt))}{s.contact ? ` · ${s.contact}` : ''}</p>
             {s.jar && <p class="faint small mono" title={s.jar.sha256}>{s.pluginId} {s.version} · {s.jar.name} · {Math.max(1, Math.round(s.jar.size / 1024))} KB</p>}
             {s.jarError && <p class="bad-text small">{s.jarError}</p>}
             {s.status === 'pending' ? (

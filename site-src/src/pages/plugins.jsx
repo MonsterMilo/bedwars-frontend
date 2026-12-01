@@ -1,6 +1,8 @@
 // Plugins: community plugins for Prism. Anyone can submit a public GitHub
 // release; Milo reviews that exact release before it's listed. We never
-// host the files, the cards link to the release on GitHub.
+// host the files, the cards link to the release on GitHub. The Prism app
+// installs listed plugins (Plugins → Browse) from the jar the backend pinned
+// when the release was approved.
 import '../styles/base.css';
 import '../styles/shell.css';
 import '../styles/common.css';
@@ -29,11 +31,12 @@ function PluginCard({ p, children }) {
         <span class="plug-ico"><Icon name={CAT_ICON[p.category] || 'code'} /></span>
         <div class="plug-title">
           <h3>{p.name}</h3>
-          <p class="faint small">by {p.author} · <span class="mono">{p.tag}</span></p>
+          <p class="faint small">by {p.author} · <span class="mono">{p.version || p.tag}</span></p>
         </div>
         <span class="chip">{p.category}</span>
       </div>
       <p class="plug-desc">{p.description}</p>
+      {p.prism && <p class="faint small">Needs Prism {p.prism} or newer</p>}
       {children}
       <a class="btn small plug-link" href={p.url} target="_blank" rel="noopener noreferrer"><Icon name="external" />Release on GitHub</a>
     </article>
@@ -109,7 +112,7 @@ function Submit() {
   }
   return (
     <form class="panel pad plug-form" onSubmit={send} noValidate>
-      <p class="faint small plug-rules">Link a public GitHub repo and one release. We review that exact release, so a new version needs a new submission.</p>
+      <p class="faint small plug-rules">Link a public GitHub repo and one release that has your plugin's .jar (with its plugin.properties). We review that exact release, so a new version needs a new submission.</p>
       <div class="plug-fields">
         <label class="field"><span>Name</span><input class="input" value={f.name} onInput={set('name')} maxLength={40} required /></label>
         <label class="field"><span>Author</span><input class="input" value={f.author} onInput={set('author')} maxLength={32} required /></label>
@@ -156,6 +159,8 @@ function Review() {
         {list.map(s => (
           <PluginCard key={s.id} p={s}>
             <p class="faint small">Sent {ago(s.submittedAt)}{s.contact ? ` · ${s.contact}` : ''}</p>
+            {s.jar && <p class="faint small mono" title={s.jar.sha256}>{s.pluginId} {s.version} · {s.jar.name} · {Math.max(1, Math.round(s.jar.size / 1024))} KB</p>}
+            {s.jarError && <p class="bad-text small">{s.jarError}</p>}
             {s.status === 'pending' ? (
               <div class="plug-review">
                 <input class="input" placeholder="Note (optional)" value={notes[s.id] || ''} onInput={e => { const v = e.currentTarget.value; setNotes(n => ({ ...n, [s.id]: v })); }} maxLength={300} aria-label={`Note for ${s.name}`} />
@@ -189,7 +194,7 @@ function Plugins() {
           <div class="grow">
             <p class="eyebrow"><ItemIcon id="block:crafting" />Plugins</p>
             <h1>Plugins</h1>
-            <p>Plugins for Prism. Each release is reviewed before it's listed.</p>
+            <p>Plugins for Prism, each release reviewed before it's listed. Install them in the Prism app under Plugins → Browse.</p>
           </div>
           <HeadEmblem id="block:crafting" />
         </header>

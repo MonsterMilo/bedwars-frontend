@@ -164,11 +164,28 @@ function PluginsBlock() {
 }
 
 const STEPS = [
-  ['Start Lunar Client', 'Launch Minecraft 1.8.9.'],
+  ['Start Minecraft 1.8.9', 'Lunar Client, Forge or vanilla.'],
   ['Run Prism.exe', 'It loads into the game by itself, or press Inject.'],
   ['Check chat', 'You’ll see "[Prism] Loaded".'],
-  ['Add plugins', 'Drop .jar files in the plugins folder. They reload on their own.']
+  ['Open the menu', 'Right Ctrl or /prism. Turn plugins on or off and change their settings.'],
+  ['Get plugins', 'From the menu or the app, or drop .jar files in the plugins folder.']
 ];
+
+const SHOTS = [
+  ['img/prism/menu.webp', 'The Prism menu in game'],
+  ['img/prism/drawer.webp', 'The drawer layout, with a plugin’s settings open']
+];
+
+function Shots() {
+  return (
+    <section class="panel pad" aria-labelledby="dl-shots">
+      <h2 class="panel-title" id="dl-shots"><Icon name="eye" />In game</h2>
+      <div class="dl-shots">
+        {SHOTS.map(([src, alt]) => <img key={src} src={src} alt={alt} width="1280" height="720" loading="lazy" decoding="async" />)}
+      </div>
+    </section>
+  );
+}
 
 function Download() {
   const { data, error, loading, reload } = useAsync(signal => latestRelease(signal), []);
@@ -179,7 +196,7 @@ function Download() {
           <div class="grow">
             <p class="eyebrow"><ItemIcon id="block:enchanting" />Injectable</p>
             <h1>Prism</h1>
-            <p>Our open-source injectable for Minecraft 1.8.9. It runs inside Lunar Client and loads plugins.</p>
+            <p>Our open-source injectable for Minecraft 1.8.9. It runs inside Lunar Client, Forge and vanilla, and loads plugins.</p>
           </div>
           <HeadEmblem id="block:enchanting" />
         </header>
@@ -194,6 +211,8 @@ function Download() {
               </>
             )}
             {!loading && !error && (data ? <Release rel={data} /> : <ComingSoon />)}
+
+            <Shots />
 
             <PluginsBlock />
 
@@ -211,7 +230,7 @@ function Download() {
               <h2 class="panel-title" id="dl-needs"><Icon name="check" />Needs</h2>
               <ul class="dl-list">
                 <li>Windows 10 or 11, 64-bit</li>
-                <li>Lunar Client, Minecraft 1.8.9</li>
+                <li>Minecraft 1.8.9: Lunar Client, Forge or vanilla</li>
               </ul>
             </section>
             <section class="panel pad" aria-labelledby="dl-safe">
@@ -220,12 +239,13 @@ function Download() {
                 <li>Only download it from this page or GitHub.</li>
                 <li>Check the SHA-256 matches the file you got.</li>
                 <li>All the code is public on GitHub.</li>
+                <li>Updates install themselves, only from GitHub.</li>
               </ul>
             </section>
             <section class="panel pad" aria-labelledby="dl-dev">
               <h2 class="panel-title" id="dl-dev"><Icon name="code" />Make plugins</h2>
               <p class="faint small">Build against <code class="mono">prism-api.jar</code> (Java 8).</p>
-              <a class="link small" href={`${REPO_URL}#writing-a-plugin`} target="_blank" rel="noopener noreferrer">Plugin guide <Icon name="external" size={14} /></a>
+              <a class="link small" href={`${REPO_URL}/blob/main/docs/PLUGINS.md`} target="_blank" rel="noopener noreferrer">Plugin guide <Icon name="external" size={14} /></a>
             </section>
           </aside>
         </div>

@@ -12,8 +12,7 @@ export const ROSTER = {
   sqoz: { label: 'Sqoz', initials: 'Sq', color: '#7aa8ff' },
   kermit: { label: 'Kermit', initials: 'Kr', color: '#b8e86a' },
   ssent: { label: 'Ssent', initials: 'Sn', color: '#ff9a62' },
-  key: { label: 'Key', initials: 'Ky', color: '#f5dc5a' },
-  dayki: { label: 'Dayki', initials: 'D', color: '#ff7a7a' }
+  key: { label: 'Key', initials: 'Ky', color: '#f5dc5a' }
 };
 export const ROSTER_KEYS = Object.keys(ROSTER);
 export const personLabel = id => (id === 'admin' ? 'Admin' : ROSTER[id] ? ROSTER[id].label : '');

@@ -316,11 +316,11 @@ export function startPrism({ canvas, layout, colors, background, reduce, onReady
     mouse.x += (mouse.tx - mouse.x) * 0.08; mouse.y += (mouse.ty - mouse.y) * 0.08; mouse.on += (mouse.ton - mouse.on) * 0.04;
     const t = still ? 3 : (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
     const it = still ? 9 : (now - introStart) / 1000;
-    // The first visit plays it slowly: the glass spins in, the light falls on
+    // The first visit plays it in full: the glass spins in, the light falls on
     // it, flashes, and each colour fires at its card in turn (onLand lights
     // the card). Later visits run the same steps quickly, all at once.
     const cl = x => Math.min(1, Math.max(0, x));
-    const A = intro ? { pin: 1.1, grow0: 0.8, grow: 0.7, in0: 1.5, inD: 0.3, sp0: 1.8, spD: 0.45, gap: 0.25 } : { pin: 0, grow0: 0, grow: 0.7, in0: 0.55, inD: 0.35, sp0: 0.8, spD: 0.8, gap: 0 };
+    const A = intro ? { pin: 0.6, grow0: 0.35, grow: 0.4, in0: 0.75, inD: 0.18, sp0: 0.9, spD: 0.3, gap: 0.12 } : { pin: 0, grow0: 0, grow: 0.7, in0: 0.55, inD: 0.35, sp0: 0.8, spD: 0.8, gap: 0 };
     const pin = A.pin ? ease(cl(it / A.pin)) : 1;
     const grow = cl((it - A.grow0) / A.grow);
     const flash = intro && it > A.in0 ? Math.exp(-(it - A.in0) * 4) : 0;

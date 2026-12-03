@@ -52,7 +52,6 @@ const reduceMotion = () => document.documentElement.dataset.motion === 'reduce';
 apply();
 const INTRO = firstLoad();
 if (INTRO) document.documentElement.classList.add('home-intro');
-const endIntro = () => document.documentElement.classList.remove('home-intro');
 
 // Starts the 3D prism once the page has drawn, and keeps its beams on the cards.
 function usePrism(canvas, spot, cards, left) {
@@ -61,6 +60,9 @@ function usePrism(canvas, spot, cards, left) {
   const hot = useRef(SECTIONS.map(() => 0));
   const hotT = useRef(SECTIONS.map(() => 0));
   useEffect(() => {
+    // Shows every card. html.home-intro stays on for good: taking it off would
+    // swap the cards' animation and replay their fade-in (a flash like a reload).
+    const endIntro = () => setLit(l => (l.every(Boolean) ? l : l.map(() => true)));
     let scene = null, dead = false;
     const colors = () => {
       const cs = getComputedStyle(document.documentElement);
@@ -117,12 +119,12 @@ function usePrism(canvas, spot, cards, left) {
       }).catch(() => { setMode('flat'); endIntro(); });
     }
     const off = prefs.subscribe(() => requestAnimationFrame(() => {
-      if (document.documentElement.dataset.effects === 'off') { if (scene) { scene.stop(); scene = null; canvas.current.classList.remove('on'); } setMode('flat'); return; }
+      if (document.documentElement.dataset.effects === 'off') { if (scene) { scene.stop(); scene = null; canvas.current.classList.remove('on'); } setMode('flat'); endIntro(); return; }
       if (scene) scene.recolor(); else start();
     }));
     const t = setTimeout(start, 60);
     // Never leave the cards hidden if the light is slow to arrive.
-    const safe = INTRO ? setTimeout(endIntro, 6000) : 0;
+    const safe = INTRO ? setTimeout(endIntro, 4000) : 0;
     return () => { dead = true; clearTimeout(t); clearTimeout(safe); off(); if (scene) scene.stop(); };
   }, []);
   return { mode, lit, setHot: (i, v) => { hotT.current[i] = v; } };

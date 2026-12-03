@@ -16,7 +16,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 // ---------- Data (live mode builds the top 20 from the sweat list) ----------
 const API = "https://bedwars-backend.onrender.com";
-const ROSTER_LABEL = { milo: "Milo", potat: "Potat", aballs: "ABoi", zoiv: "Zoiv", max: "Max", sqoz: "Sqoz", kermit: "Kermit", ssent: "Ssent", key: "Key" };
+const ROSTER_LABEL = { milo: "Milo", potat: "Potat", aballs: "ABoi", zoiv: "Zoiv", max: "Max", sqoz: "Sqoz", kermit: "Kermit", ssent: "Ssent", key: "Key", dayki: "Dayki" };
 async function loadLive() {
   const btn = document.querySelector("#enter");
   const slow = setTimeout(() => { btn.textContent = "Waking up the server…"; }, 3000);
@@ -88,7 +88,7 @@ const fmtIdx = (n) => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e3 ? (n / 1e
 const fmtNum = (n) => n == null ? "—" : Number(n || 0).toLocaleString("en-US");
 const fmtRatio = (n) => { if (n == null) return "—"; n = Number(n) || 0; return n >= 100 ? n.toFixed(0) : n.toFixed(2); };
 const fmtDate = (d) => { const t = Date.parse(d + "T12:00:00Z"); return isNaN(t) ? "unknown" : new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
-const ROSTER_VAR = { Milo: "--r-milo", Potat: "--r-potat", ABoi: "--r-aboi", Zoiv: "--r-zoiv", Max: "--r-max", Sqoz: "--r-sqoz", Kermit: "--r-kermit", Ssent: "--r-ssent", Key: "--r-key" };
+const ROSTER_VAR = { Milo: "--r-milo", Potat: "--r-potat", ABoi: "--r-aboi", Zoiv: "--r-zoiv", Max: "--r-max", Sqoz: "--r-sqoz", Kermit: "--r-kermit", Ssent: "--r-ssent", Key: "--r-key", Dayki: "--r-dayki" };
 const cssVar = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 // North Pole (the December theme picked on the tracker): snow in the hall, lit trees, garlands and wreaths.

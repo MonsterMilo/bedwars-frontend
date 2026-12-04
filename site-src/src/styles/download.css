@@ -52,7 +52,44 @@
 .dl-plug-list a:hover { border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
 .dl-plug-empty { margin: 0; }
 
-.dl-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.dl-shots img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
-@media (max-width: 600px) { .dl-shots { grid-template-columns: 1fr; } }
+/* In-game reel: crossfade with a slow zoom. */
+.dl-reel { display: grid; gap: 14px; }
+.dl-stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-m); overflow: hidden; isolation: isolate; background: #05070c;
+  border: 1px solid var(--line-2); touch-action: pan-y; user-select: none;
+  box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--accent) 45%, transparent), 0 20px 50px -30px rgba(0,0,0,0.8); }
+.dl-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 0 120px rgba(0,0,0,0.35); }
+.dl-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 900ms ease; }
+.dl-slide.on { opacity: 1; z-index: 0; }
+.dl-slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.0); }
+.dl-slide.on img { animation: dl-zoom 9s ease-out forwards; }
+.dl-stage.still .dl-slide.on img { animation: none; }
+@keyframes dl-zoom { from { transform: scale(1.0); } to { transform: scale(1.07); } }
+
+.dl-nav { position: absolute; top: 50%; z-index: 2; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18); background: rgba(8,10,16,0.55); color: #fff; cursor: pointer; opacity: 0;
+  backdrop-filter: blur(8px); transition: opacity 200ms ease, background 200ms ease; }
+.dl-nav svg { width: 20px; height: 20px; }
+.dl-nav.prev { left: 14px; } .dl-nav.prev svg { rotate: 180deg; }
+.dl-nav.next { right: 14px; }
+.dl-stage:hover .dl-nav, .dl-nav:focus-visible { opacity: 1; }
+.dl-nav:hover { background: rgba(8,10,16,0.8); }
+@media (hover: none) { .dl-nav { opacity: 0.85; width: 38px; height: 38px; } }
+
+.dl-cap { display: flex; align-items: flex-end; gap: 14px; padding: 0 4px; min-height: 52px; }
+.dl-cap .grow { flex: 1; min-width: 0; }
+.dl-cap h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+.dl-cap p { margin-top: 2px; }
+.dl-count { flex: none; font-variant-numeric: tabular-nums; }
+
+.dl-dots { display: flex; gap: 6px; padding: 0 4px; }
+.dl-dot { flex: 1; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.dl-dot i { position: relative; display: block; height: 4px; border-radius: 4px; overflow: hidden; background: var(--line-2); transition: background 200ms ease; }
+.dl-dot:hover i { background: var(--line-3); }
+.dl-dot.on i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); }
+.dl-dot.run i::after { transform-origin: left; animation: dl-fill var(--slide) linear forwards; }
+@keyframes dl-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.dl-dot:focus-visible { outline: none; }
+.dl-dot:focus-visible i { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 600px) { .dl-reel.pad { padding: 10px; } .dl-stage { border-radius: var(--r-s); } .dl-cap h2 { font-size: 1.05rem; } }
 .dl-layout.dl-single { grid-template-columns: minmax(0, 1fr); max-width: 900px; }

@@ -4,6 +4,7 @@ import '../styles/base.css';
 import '../styles/shell.css';
 import '../styles/common.css';
 import '../styles/download.css';
+import { useState, useEffect, useMemo, useRef } from 'preact/hooks';
 import { mount } from '../lib/mount.js';
 import { Shell, Logo } from '../ui/Shell.jsx';
 import { Icon } from '../ui/icons.jsx';
@@ -74,7 +75,7 @@ function Release({ rel }) {
           <a class="btn" href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="code" />Source</a>
         </div>
       ) : <p class="faint">This build has no files yet.</p>}
-      <p class="faint small">Updates install themselves.</p>
+      <p class="faint small">New versions update in one click from the app.</p>
     </section>
   );
 }
@@ -129,20 +130,90 @@ function PluginsBlock() {
 const STEPS = [
   ['Start Minecraft 1.8.9', 'Lunar Client, Forge or vanilla.'],
   ['Run Prism.exe', 'It loads into the game by itself.'],
-  ['Press Right Ctrl', 'Opens the menu, where you get plugins.']
+  ['Press Right Ctrl', 'Opens the menu. Add your Hypixel key in Sources and keys.']
 ];
 
+// [file, title, line]. Each shot comes as -1600 and -960 .webp, 16:9.
 const SHOTS = [
-  ['img/prism/menu.webp', 'The Prism menu in game'],
-  ['img/prism/drawer.webp', 'The drawer layout, with a plugin’s settings open']
+  ['heads', 'Stats over every head', 'Stars and FKDR on name tags, so you know who to rush.'],
+  ['tab', 'Stats in the tab list', 'Level, FKDR, WLR, finals and wins, strongest team first.'],
+  ['menu', 'One menu for everything', 'Press Right Ctrl. Every setting, saved as you go.'],
+  ['anticheat', 'Anticheat', 'Flags cheaters in your games as it happens.'],
+  ['chat', 'Chat tabs and alerts', 'All, Party and Guild tabs, search, and bed alerts.'],
+  ['helpers', 'Helpers', 'Generator timers in the tab list, traps over your hotbar.'],
+  ['drawer', 'Themes and layouts', 'A window or a drawer, in the colours you like.']
 ];
+const SLIDE_MS = 6500;
 
+const calm = () => document.documentElement.dataset.motion === 'reduce'
+  || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+// A crossfading slideshow with a slow zoom. Pauses on hover, focus, a hidden tab, or reduced motion.
 function Shots() {
+  const [at, setAt] = useState(0);
+  const [held, setHeld] = useState(false);
+  const [seen, setSeen] = useState(() => new Set([0, 1]));
+  const still = useMemo(calm, []);
+  const swipe = useRef(null);
+  const n = SHOTS.length;
+  const go = i => {
+    const next = (i + n) % n;
+    setAt(next);
+    setSeen(s => (s.has(next) && s.has((next + 1) % n)) ? s : new Set([...s, next, (next + 1) % n]));
+  };
+  const playing = !still && !held;
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    const t = setTimeout(() => { if (!document.hidden) go(at + 1); }, SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [at, playing]);
+
+  const key = e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+  };
+  const down = e => { swipe.current = { x: e.clientX, y: e.clientY }; };
+  const up = e => {
+    const s = swipe.current; swipe.current = null;
+    if (!s) return;
+    const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
+  };
+  const [, title, line] = SHOTS[at];
+
   return (
-    <section class="panel pad" aria-labelledby="dl-shots">
-      <h2 class="panel-title" id="dl-shots"><Icon name="eye" />In game</h2>
-      <div class="dl-shots">
-        {SHOTS.map(([src, alt]) => <img key={src} src={src} alt={alt} width="1280" height="720" loading="lazy" decoding="async" />)}
+    <section class="panel pad dl-reel" aria-roledescription="carousel" aria-label="Prism in game"
+      onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}
+      onFocusIn={() => setHeld(true)} onFocusOut={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false); }}
+      onKeyDown={key}>
+      <div class={`dl-stage${still ? ' still' : ''}`} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { swipe.current = null; }}>
+        {SHOTS.map(([f, t], i) => (
+          <figure key={f} class={`dl-slide${i === at ? ' on' : ''}`} aria-hidden={i === at ? 'false' : 'true'}
+            role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${t}`}>
+            {seen.has(i) && (
+              <img src={`img/prism/${f}-1600.webp`} srcset={`img/prism/${f}-960.webp 960w, img/prism/${f}-1600.webp 1600w`}
+                sizes="(max-width: 940px) 100vw, 900px" alt={t} width="1600" height="900" decoding="async" draggable={false}
+                style={{ transformOrigin: ['30% 40%', '70% 30%', '50% 60%', '35% 65%'][i % 4] }} />
+            )}
+          </figure>
+        ))}
+        <button type="button" class="dl-nav prev" onClick={() => go(at - 1)} aria-label="Previous shot"><Icon name="chevron" /></button>
+        <button type="button" class="dl-nav next" onClick={() => go(at + 1)} aria-label="Next shot"><Icon name="chevron" /></button>
+      </div>
+      <div class="dl-cap">
+        <div class="grow" aria-live={playing ? 'off' : 'polite'}>
+          <h2>{title}</h2>
+          <p class="faint">{line}</p>
+        </div>
+        <span class="dl-count faint small" aria-hidden="true">{at + 1} / {n}</span>
+      </div>
+      <div class="dl-dots" role="tablist" aria-label="Pick a shot">
+        {SHOTS.map(([f, t], i) => (
+          <button key={f} type="button" role="tab" aria-selected={i === at} aria-label={t}
+            class={`dl-dot${i === at ? ' on' : ''}${i === at && playing ? ' run' : ''}`} onClick={() => go(i)}
+            style={{ '--slide': `${SLIDE_MS}ms` }}><i /></button>
+        ))}
       </div>
     </section>
   );
@@ -157,7 +228,7 @@ function Download() {
           <div class="grow">
             <p class="eyebrow"><ItemIcon id="block:enchanting" />Injectable</p>
             <h1>Prism</h1>
-            <p>Plugins for Minecraft 1.8.9, on Lunar Client, Forge and vanilla.</p>
+            <p>Stats, anticheat and more for Bed Wars, right in Minecraft 1.8.9. Works on Lunar Client, Forge and vanilla.</p>
           </div>
           <HeadEmblem id="block:enchanting" />
         </header>

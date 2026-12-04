@@ -1,0 +1,2484 @@
+{
+ "version": "0.39.1",
+ "themes": [
+  {
+   "name": "Frost",
+   "light": true,
+   "dim": "rgba(220,230,242,0.18)",
+   "window": "rgba(246,248,252,0.78)",
+   "sidebar": "rgba(255,255,255,0.349)",
+   "border": "rgba(255,255,255,0.702)",
+   "card": "rgba(255,255,255,0.749)",
+   "cardBorder": "rgba(255,255,255,0.902)",
+   "rowHover": "rgba(15,26,42,0.051)",
+   "text": "rgb(15,26,42)",
+   "muted": "rgb(86,99,122)",
+   "faint": "rgb(125,136,154)",
+   "section": "rgb(86,99,122)",
+   "accent": "rgb(47,107,255)",
+   "accentText": "rgb(255,255,255)",
+   "accentHover": "rgb(76,128,255)",
+   "track": "rgba(15,26,42,0.149)",
+   "knob": "rgb(255,255,255)",
+   "knobOff": "rgb(255,255,255)",
+   "ctrl": "rgba(15,26,42,0.071)",
+   "ctrlBorder": "rgba(15,26,42,0.059)",
+   "ctrlHover": "rgba(15,26,42,0.122)",
+   "navActive": "rgb(255,255,255)",
+   "navActiveText": "rgb(15,26,42)",
+   "navActiveBorder": null,
+   "navHover": "rgba(255,255,255,0.4)",
+   "navText": "rgb(62,74,92)",
+   "shadow": "rgba(20,40,79,0.18)",
+   "glow": null,
+   "good": "rgb(61,190,110)",
+   "bad": "rgb(229,72,77)",
+   "topLine": null,
+   "gem": null
+  },
+  {
+   "name": "Classic",
+   "light": false,
+   "dim": "rgba(0,0,0,0.333)",
+   "window": "rgba(23,20,31,0.922)",
+   "sidebar": "rgba(13,11,19,0.549)",
+   "border": "rgba(43,39,56,0.2)",
+   "card": "rgba(34,30,45,0.851)",
+   "cardBorder": null,
+   "rowHover": "rgba(255,255,255,0.059)",
+   "text": "rgb(237,234,245)",
+   "muted": "rgb(154,148,168)",
+   "faint": "rgb(106,100,122)",
+   "section": "rgb(179,125,255)",
+   "accent": "rgb(179,125,255)",
+   "accentText": "rgb(26,20,38)",
+   "accentHover": "rgb(194,147,255)",
+   "track": "rgb(58,53,72)",
+   "knob": "rgb(255,255,255)",
+   "knobOff": "rgb(216,211,227)",
+   "ctrl": "rgb(22,19,30)",
+   "ctrlBorder": "rgb(58,53,72)",
+   "ctrlHover": "rgb(42,37,56)",
+   "navActive": "rgb(59,45,87)",
+   "navActiveText": "rgb(255,255,255)",
+   "navActiveBorder": null,
+   "navHover": "rgba(255,255,255,0.078)",
+   "navText": "rgb(207,202,219)",
+   "shadow": "rgba(0,0,0,0.349)",
+   "glow": null,
+   "good": "rgb(61,190,110)",
+   "bad": "rgb(229,72,77)",
+   "topLine": [
+    "rgb(255,122,217)",
+    "rgb(155,107,255)",
+    "rgb(79,209,255)"
+   ],
+   "gem": [
+    "rgb(155,107,255)",
+    "rgb(255,122,217)",
+    "rgb(155,107,255)",
+    "rgb(79,209,255)"
+   ]
+  },
+  {
+   "name": "Neon",
+   "light": false,
+   "dim": "rgba(4,2,14,0.702)",
+   "window": "rgba(8,6,26,0.902)",
+   "sidebar": "rgba(255,61,203,0.059)",
+   "border": "rgb(34,228,255)",
+   "card": "rgba(34,228,255,0.059)",
+   "cardBorder": "rgba(34,228,255,0.302)",
+   "rowHover": "rgba(34,228,255,0.078)",
+   "text": "rgb(232,249,255)",
+   "muted": "rgb(132,168,185)",
+   "faint": "rgb(86,113,127)",
+   "section": "rgb(255,61,203)",
+   "accent": "rgb(34,228,255)",
+   "accentText": "rgb(4,2,14)",
+   "accentHover": "rgb(107,239,255)",
+   "track": "rgb(28,42,58)",
+   "knob": "rgb(232,249,255)",
+   "knobOff": "rgb(91,115,132)",
+   "ctrl": "rgb(5,3,15)",
+   "ctrlBorder": "rgba(34,228,255,0.4)",
+   "ctrlHover": "rgb(12,22,38)",
+   "navActive": "rgba(34,228,255,0.122)",
+   "navActiveText": "rgb(34,228,255)",
+   "navActiveBorder": "rgb(34,228,255)",
+   "navHover": "rgba(34,228,255,0.059)",
+   "navText": "rgb(158,195,211)",
+   "shadow": null,
+   "glow": "rgb(34,228,255)",
+   "good": "rgb(61,190,110)",
+   "bad": "rgb(229,72,77)",
+   "topLine": null,
+   "gem": [
+    "rgb(255,61,203)",
+    "rgb(34,228,255)",
+    "rgb(255,61,203)",
+    "rgb(34,228,255)"
+   ]
+  },
+  {
+   "name": "Midnight",
+   "light": false,
+   "dim": "rgba(5,8,18,0.6)",
+   "window": "rgba(14,19,34,0.922)",
+   "sidebar": "rgba(10,14,26,0.502)",
+   "border": "rgba(216,180,106,0.451)",
+   "card": "rgba(18,24,41,0.851)",
+   "cardBorder": "rgba(216,180,106,0.18)",
+   "rowHover": "rgba(216,180,106,0.059)",
+   "text": "rgb(237,231,218)",
+   "muted": "rgb(154,160,178)",
+   "faint": "rgb(101,107,126)",
+   "section": "rgb(216,180,106)",
+   "accent": "rgb(216,180,106)",
+   "accentText": "rgb(20,16,8)",
+   "accentHover": "rgb(230,199,136)",
+   "track": "rgb(38,46,68)",
+   "knob": "rgb(14,19,34)",
+   "knobOff": "rgb(154,160,178)",
+   "ctrl": "rgb(10,14,26)",
+   "ctrlBorder": "rgba(216,180,106,0.251)",
+   "ctrlHover": "rgb(22,29,48)",
+   "navActive": "rgba(216,180,106,0.122)",
+   "navActiveText": "rgb(216,180,106)",
+   "navActiveBorder": "rgba(216,180,106,0.4)",
+   "navHover": "rgba(216,180,106,0.059)",
+   "navText": "rgb(199,194,182)",
+   "shadow": "rgba(0,0,0,0.4)",
+   "glow": null,
+   "good": "rgb(61,190,110)",
+   "bad": "rgb(229,72,77)",
+   "topLine": null,
+   "gem": null
+  },
+  {
+   "name": "Cozy",
+   "light": true,
+   "dim": "rgba(60,36,20,0.278)",
+   "window": "rgba(255,247,236,0.949)",
+   "sidebar": "rgba(251,235,216,0.8)",
+   "border": null,
+   "card": "rgb(255,255,255)",
+   "cardBorder": null,
+   "rowHover": "rgba(140,90,60,0.059)",
+   "text": "rgb(74,51,40)",
+   "muted": "rgb(138,110,96)",
+   "faint": "rgb(170,144,131)",
+   "section": "rgb(181,96,58)",
+   "accent": "rgb(240,138,93)",
+   "accentText": "rgb(255,255,255)",
+   "accentHover": "rgb(244,158,120)",
+   "track": "rgb(235,220,203)",
+   "knob": "rgb(255,255,255)",
+   "knobOff": "rgb(255,255,255)",
+   "ctrl": "rgb(251,235,216)",
+   "ctrlBorder": null,
+   "ctrlHover": "rgb(245,222,198)",
+   "navActive": "rgb(255,255,255)",
+   "navActiveText": "rgb(74,51,40)",
+   "navActiveBorder": null,
+   "navHover": "rgba(255,255,255,0.502)",
+   "navText": "rgb(110,82,68)",
+   "shadow": "rgba(140,90,60,0.2)",
+   "glow": null,
+   "good": "rgb(61,190,110)",
+   "bad": "rgb(229,72,77)",
+   "topLine": null,
+   "gem": null
+  },
+  {
+   "name": "Mono",
+   "light": true,
+   "dim": "rgba(0,0,0,0.451)",
+   "window": "rgba(255,255,255,0.969)",
+   "sidebar": "rgb(255,255,255)",
+   "border": "rgb(17,17,17)",
+   "card": "rgb(242,242,242)",
+   "cardBorder": null,
+   "rowHover": "rgba(0,0,0,0.059)",
+   "text": "rgb(17,17,17)",
+   "muted": "rgb(94,94,94)",
+   "faint": "rgb(142,142,142)",
+   "section": "rgb(17,17,17)",
+   "accent": "rgb(255,59,48)",
+   "accentText": "rgb(255,255,255)",
+   "accentHover": "rgb(255,90,80)",
+   "track": "rgb(212,212,212)",
+   "knob": "rgb(255,255,255)",
+   "knobOff": "rgb(255,255,255)",
+   "ctrl": "rgb(255,255,255)",
+   "ctrlBorder": "rgb(17,17,17)",
+   "ctrlHover": "rgb(240,240,240)",
+   "navActive": "rgb(17,17,17)",
+   "navActiveText": "rgb(255,255,255)",
+   "navActiveBorder": null,
+   "navHover": "rgb(240,240,240)",
+   "navText": "rgb(17,17,17)",
+   "shadow": "rgba(0,0,0,0.251)",
+   "glow": null,
+   "good": "rgb(61,190,110)",
+   "bad": "rgb(229,72,77)",
+   "topLine": null,
+   "gem": [
+    "rgb(17,17,17)",
+    "rgb(17,17,17)",
+    "rgb(17,17,17)",
+    "rgb(17,17,17)"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "prism",
+   "title": "Prism",
+   "subtitle": "The menu and how Prism talks to you.",
+   "icon": "gear",
+   "sections": [
+    {
+     "key": "menu",
+     "label": "Menu",
+     "description": "",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "menu.key",
+       "type": "key",
+       "label": "Menu key",
+       "description": "Opens this menu",
+       "default": 157
+      },
+      {
+       "key": "menu.theme",
+       "type": "choice",
+       "label": "Theme",
+       "description": "The menu's colours",
+       "default": "Frost",
+       "options": [
+        "Frost",
+        "Classic",
+        "Neon",
+        "Midnight",
+        "Cozy",
+        "Mono"
+       ],
+       "labels": [
+        "Frost",
+        "Classic",
+        "Neon",
+        "Midnight",
+        "Cozy",
+        "Mono"
+       ]
+      },
+      {
+       "key": "menu.layout",
+       "type": "choice",
+       "label": "Layout",
+       "description": "A window in the middle, or a drawer on the right",
+       "default": "Sidebar",
+       "options": [
+        "Sidebar",
+        "Drawer"
+       ],
+       "labels": [
+        "Sidebar",
+        "Drawer"
+       ]
+      },
+      {
+       "key": "menu.opacity",
+       "type": "slider",
+       "label": "Background opacity",
+       "description": "How solid the menu is",
+       "default": 94,
+       "min": 50,
+       "max": 100,
+       "step": 1,
+       "decimal": false
+      }
+     ]
+    },
+    {
+     "key": "chat",
+     "label": "Chat",
+     "description": "",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "chat.pluginMessages",
+       "type": "toggle",
+       "label": "Plugin messages",
+       "description": "Shows \"Loaded\" and similar lines in chat",
+       "default": true
+      }
+     ]
+    },
+    {
+     "key": "hud",
+     "label": "HUD",
+     "description": "Prism's and plugins' pieces on screen",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "hud.key",
+       "type": "key",
+       "label": "HUD editor key",
+       "description": "Opens the HUD editor",
+       "default": 0
+      },
+      {
+       "key": "hud.edit",
+       "type": "button",
+       "label": "Edit HUD",
+       "description": "Move, resize and hide pieces"
+      }
+     ]
+    },
+    {
+     "key": "alerts",
+     "label": "Alert cards",
+     "description": "Each plugin's page picks where its alerts go",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "alerts.style",
+       "type": "choice",
+       "label": "Style",
+       "description": "Compact puts each card on one line",
+       "default": "Normal",
+       "options": [
+        "Normal",
+        "Compact"
+       ],
+       "labels": [
+        "Normal",
+        "Compact"
+       ]
+      },
+      {
+       "key": "alerts.onScreen",
+       "type": "slider",
+       "label": "On screen",
+       "description": "Most cards at once",
+       "default": 3,
+       "min": 1,
+       "max": 6,
+       "step": 1,
+       "decimal": false
+      },
+      {
+       "key": "alerts.seconds",
+       "type": "slider",
+       "label": "Seconds",
+       "description": "How long a card shows",
+       "default": 8,
+       "min": 2,
+       "max": 30,
+       "step": 1,
+       "decimal": false
+      },
+      {
+       "key": "alerts.test",
+       "type": "button",
+       "label": "Test",
+       "description": "Shows a sample alert"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prism.sources",
+   "title": "Sources and keys",
+   "subtitle": "Your API keys, kept encrypted on this PC",
+   "icon": "key",
+   "sources": true
+  },
+  {
+   "id": "stats",
+   "title": "Stats",
+   "subtitle": "Players' stats in the tab list, from your Hypixel key",
+   "icon": "bars",
+   "group": "Built-in",
+   "toggleable": true,
+   "sections": [
+    {
+     "key": "general",
+     "label": "General",
+     "description": "",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "general.mode",
+       "type": "choice",
+       "label": "Stats for",
+       "description": "Only the mode you're in, or all modes",
+       "default": "Overall",
+       "options": [
+        "This mode",
+        "Overall"
+       ],
+       "labels": [
+        "This mode",
+        "Overall"
+       ]
+      },
+      {
+       "key": "general.colours",
+       "type": "toggle",
+       "label": "Colours",
+       "description": "Prestige colours, and colour steps for each stat",
+       "default": true
+      }
+     ]
+    },
+    {
+     "key": "tab",
+     "label": "Tab list",
+     "description": "Stat columns in the tab list",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "tab.show",
+       "type": "toggle",
+       "label": "Stats in tab",
+       "description": "Adds stat columns to the tab list",
+       "default": true
+      },
+      {
+       "key": "tab.columns",
+       "type": "columns",
+       "label": "Bed Wars columns",
+       "description": "Drag to reorder",
+       "default": [
+        "Stars",
+        "FKDR",
+        "WLR",
+        "Finals",
+        "Wins"
+       ],
+       "options": [
+        "Stars",
+        "FKDR",
+        "WLR",
+        "BBLR",
+        "KDR",
+        "Finals",
+        "Wins",
+        "Beds",
+        "Kills",
+        "Winstreak",
+        "Games played",
+        "Index",
+        "Monthly FKDR",
+        "Monthly WLR",
+        "Monthly finals",
+        "Monthly wins",
+        "Monthly beds",
+        "Monthly games",
+        "Network level",
+        "Karma",
+        "Achievement points",
+        "Quests",
+        "First login",
+        "Ranks gifted",
+        "Guild"
+       ],
+       "labels": [
+        "Stars",
+        "FKDR",
+        "WLR",
+        "BBLR",
+        "KDR",
+        "Finals",
+        "Wins",
+        "Beds",
+        "Kills",
+        "Winstreak",
+        "Games played",
+        "Index",
+        "Monthly FKDR",
+        "Monthly WLR",
+        "Monthly finals",
+        "Monthly wins",
+        "Monthly beds",
+        "Monthly games",
+        "Network level",
+        "Karma",
+        "Achievement points",
+        "Quests",
+        "First login",
+        "Ranks gifted",
+        "Guild"
+       ],
+       "max": 6,
+       "columns": [
+        {
+         "heading": "Lvl",
+         "group": "Bed Wars",
+         "samples": [
+          "§c[§61§e0§a3§b2§d✫§5]",
+          "§2[§24§23§28§2✫§2]",
+          "§7[§75§71§7✫§7]"
+         ]
+        },
+        {
+         "heading": "FKDR",
+         "group": "Bed Wars",
+         "samples": [
+          "§f2.73",
+          "§a3.21",
+          "§70.42"
+         ]
+        },
+        {
+         "heading": "WLR",
+         "group": "Bed Wars",
+         "samples": [
+          "§a1.29",
+          "§a1.34",
+          "§70.20"
+         ]
+        },
+        {
+         "heading": "BBLR",
+         "group": "Bed Wars",
+         "samples": [
+          "§e2.33",
+          "§e2.11",
+          "§f0.50"
+         ]
+        },
+        {
+         "heading": "KDR",
+         "group": "Bed Wars",
+         "samples": [
+          "§a1.50",
+          "§f1.31",
+          "§70.69"
+         ]
+        },
+        {
+         "heading": "Finals",
+         "group": "Bed Wars",
+         "samples": [
+          "§c17,740",
+          "§a2,430",
+          "§7381"
+         ]
+        },
+        {
+         "heading": "Wins",
+         "group": "Bed Wars",
+         "samples": [
+          "§47,944",
+          "§2970",
+          "§f176"
+         ]
+        },
+        {
+         "heading": "Beds",
+         "group": "Bed Wars",
+         "samples": [
+          "§c9,800",
+          "§21,900",
+          "§f300"
+         ]
+        },
+        {
+         "heading": "Kills",
+         "group": "Bed Wars",
+         "samples": [
+          "§c21,000",
+          "§23,400",
+          "§f900"
+         ]
+        },
+        {
+         "heading": "WS",
+         "group": "Bed Wars",
+         "samples": [
+          "§f12",
+          "§74",
+          "§70"
+         ]
+        },
+        {
+         "heading": "Games",
+         "group": "Bed Wars",
+         "samples": [
+          "§c14,094",
+          "§21,694",
+          "§21,056"
+         ]
+        },
+        {
+         "heading": "Index",
+         "group": "Bed Wars",
+         "samples": [
+          "§e7,687",
+          "§e4,513",
+          "§79"
+         ]
+        },
+        {
+         "heading": "MFKDR",
+         "group": "Monthly",
+         "samples": [
+          "§c23.85",
+          "§a3.90",
+          "§8-"
+         ],
+         "warning": "Monthly stats need an Aurora or Urchin key: one lookup per 10 players with Aurora, one per player with Urchin. Add it?"
+        },
+        {
+         "heading": "MWLR",
+         "group": "Monthly",
+         "samples": [
+          "§65.86",
+          "§a1.37",
+          "§8-"
+         ],
+         "warning": "Monthly stats need an Aurora or Urchin key: one lookup per 10 players with Aurora, one per player with Urchin. Add it?"
+        },
+        {
+         "heading": "MFinals",
+         "group": "Monthly",
+         "samples": [
+          "§c1,240",
+          "§2160",
+          "§8-"
+         ],
+         "warning": "Monthly stats need an Aurora or Urchin key: one lookup per 10 players with Aurora, one per player with Urchin. Add it?"
+        },
+        {
+         "heading": "MWins",
+         "group": "Monthly",
+         "samples": [
+          "§c410",
+          "§a52",
+          "§8-"
+         ],
+         "warning": "Monthly stats need an Aurora or Urchin key: one lookup per 10 players with Aurora, one per player with Urchin. Add it?"
+        },
+        {
+         "heading": "MBeds",
+         "group": "Monthly",
+         "samples": [
+          "§c610",
+          "§a120",
+          "§8-"
+         ],
+         "warning": "Monthly stats need an Aurora or Urchin key: one lookup per 10 players with Aurora, one per player with Urchin. Add it?"
+        },
+        {
+         "heading": "MGames",
+         "group": "Monthly",
+         "samples": [
+          "§e480",
+          "§a90",
+          "§8-"
+         ],
+         "warning": "Monthly stats need an Aurora or Urchin key: one lookup per 10 players with Aurora, one per player with Urchin. Add it?"
+        },
+        {
+         "heading": "NWL",
+         "group": "Player",
+         "samples": [
+          "§6147",
+          "§e82",
+          "§a28"
+         ]
+        },
+        {
+         "heading": "Karma",
+         "group": "Player",
+         "samples": [
+          "§d9,500,000",
+          "§d2,100,000",
+          "§d140,000"
+         ]
+        },
+        {
+         "heading": "AP",
+         "group": "Player",
+         "samples": [
+          "§69,870",
+          "§24,310",
+          "§f1,020"
+         ]
+        },
+        {
+         "heading": "Quests",
+         "group": "Player",
+         "samples": [
+          "§61,420",
+          "§2380",
+          "§f40"
+         ]
+        },
+        {
+         "heading": "Joined",
+         "group": "Player",
+         "samples": [
+          "§72014",
+          "§72019",
+          "§72023"
+         ]
+        },
+        {
+         "heading": "Gifted",
+         "group": "Player",
+         "samples": [
+          "§712",
+          "§70",
+          "§70"
+         ]
+        },
+        {
+         "heading": "Guild",
+         "group": "Guild",
+         "samples": [
+          "§6[PRSM]",
+          "§3[SKY]",
+          "§8-"
+         ],
+         "warning": "Guild needs one more Hypixel lookup per player (guildmates share one). Add it?"
+        }
+       ]
+      },
+      {
+       "key": "tab.sort",
+       "type": "choice",
+       "label": "Sort teams by",
+       "description": "Stronger players first in each team",
+       "default": "Index",
+       "options": [
+        "None",
+        "Stars",
+        "FKDR",
+        "WLR",
+        "BBLR",
+        "KDR",
+        "Finals",
+        "Wins",
+        "Beds",
+        "Kills",
+        "Winstreak",
+        "Games played",
+        "Index"
+       ],
+       "labels": [
+        "None",
+        "Stars",
+        "FKDR",
+        "WLR",
+        "BBLR",
+        "KDR",
+        "Finals",
+        "Wins",
+        "Beds",
+        "Kills",
+        "Winstreak",
+        "Games played",
+        "Index"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "nametags",
+     "label": "Name tags",
+     "description": "A line of stats above players' names",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "nametags.show",
+       "type": "toggle",
+       "label": "Stats above names",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "nametags.stats",
+       "type": "picks",
+       "label": "Bed Wars stats",
+       "description": "Up to 3, in the order you click them",
+       "default": [
+        "Stars",
+        "FKDR"
+       ],
+       "options": [
+        "Stars",
+        "FKDR",
+        "WLR",
+        "BBLR",
+        "KDR",
+        "Finals",
+        "Wins",
+        "Beds",
+        "Kills",
+        "Winstreak",
+        "Games played",
+        "Index"
+       ],
+       "labels": [
+        "Stars",
+        "FKDR",
+        "WLR",
+        "BBLR",
+        "KDR",
+        "Finals",
+        "Wins",
+        "Beds",
+        "Kills",
+        "Winstreak",
+        "Games played",
+        "Index"
+       ],
+       "max": 3
+      }
+     ]
+    },
+    {
+     "key": "pregame",
+     "label": "Pregame",
+     "description": "Before the game starts, when names are hidden",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "pregame.talk",
+       "type": "toggle",
+       "label": "Stats when players talk",
+       "description": "A line in chat with their stats, once each",
+       "default": false
+      }
+     ]
+    },
+    {
+     "key": "duels",
+     "label": "Duels",
+     "description": "",
+     "layout": "list",
+     "folded": true,
+     "columns": [],
+     "settings": [
+      {
+       "key": "duels.tab",
+       "type": "columns",
+       "label": "Tab columns",
+       "description": "Drag to reorder",
+       "default": [
+        "Title",
+        "WLR",
+        "Wins",
+        "Winstreak"
+       ],
+       "options": [
+        "Title",
+        "WLR",
+        "Wins",
+        "Losses",
+        "KDR",
+        "Kills",
+        "Winstreak",
+        "Best winstreak",
+        "Network level",
+        "Karma",
+        "Achievement points",
+        "Quests",
+        "First login",
+        "Ranks gifted",
+        "Guild"
+       ],
+       "labels": [
+        "Title",
+        "WLR",
+        "Wins",
+        "Losses",
+        "KDR",
+        "Kills",
+        "Winstreak",
+        "Best winstreak",
+        "Network level",
+        "Karma",
+        "Achievement points",
+        "Quests",
+        "First login",
+        "Ranks gifted",
+        "Guild"
+       ],
+       "max": 6,
+       "columns": [
+        {
+         "heading": "Title",
+         "group": "Duels",
+         "samples": [
+          "§5§lGodlike",
+          "§2Master II",
+          "§fIron IV"
+         ]
+        },
+        {
+         "heading": "WLR",
+         "group": "Duels",
+         "samples": [
+          "§47.74",
+          "§22.89",
+          "§f1.40"
+         ]
+        },
+        {
+         "heading": "Wins",
+         "group": "Duels",
+         "samples": [
+          "§c24,000",
+          "§e2,600",
+          "§f420"
+         ]
+        },
+        {
+         "heading": "Losses",
+         "group": "Duels",
+         "samples": [
+          "§73,100",
+          "§7900",
+          "§7300"
+         ]
+        },
+        {
+         "heading": "KDR",
+         "group": "Duels",
+         "samples": [
+          "§47.76",
+          "§22.94",
+          "§a1.57"
+         ]
+        },
+        {
+         "heading": "Kills",
+         "group": "Duels",
+         "samples": [
+          "§c24,050",
+          "§e2,650",
+          "§f470"
+         ]
+        },
+        {
+         "heading": "WS",
+         "group": "Duels",
+         "samples": [
+          "§f3",
+          "§72",
+          "§71"
+         ]
+        },
+        {
+         "heading": "Best",
+         "group": "Duels",
+         "samples": [
+          "§640",
+          "§625",
+          "§210"
+         ]
+        },
+        {
+         "heading": "NWL",
+         "group": "Player",
+         "samples": [
+          "§6147",
+          "§e82",
+          "§a28"
+         ]
+        },
+        {
+         "heading": "Karma",
+         "group": "Player",
+         "samples": [
+          "§d9,500,000",
+          "§d2,100,000",
+          "§d140,000"
+         ]
+        },
+        {
+         "heading": "AP",
+         "group": "Player",
+         "samples": [
+          "§69,870",
+          "§24,310",
+          "§f1,020"
+         ]
+        },
+        {
+         "heading": "Quests",
+         "group": "Player",
+         "samples": [
+          "§61,420",
+          "§2380",
+          "§f40"
+         ]
+        },
+        {
+         "heading": "Joined",
+         "group": "Player",
+         "samples": [
+          "§72014",
+          "§72019",
+          "§72023"
+         ]
+        },
+        {
+         "heading": "Gifted",
+         "group": "Player",
+         "samples": [
+          "§712",
+          "§70",
+          "§70"
+         ]
+        },
+        {
+         "heading": "Guild",
+         "group": "Guild",
+         "samples": [
+          "§6[PRSM]",
+          "§3[SKY]",
+          "§8-"
+         ],
+         "warning": "Guild needs one more Hypixel lookup per player (guildmates share one). Add it?"
+        }
+       ]
+      },
+      {
+       "key": "duels.nametags",
+       "type": "picks",
+       "label": "Stats above names",
+       "description": "",
+       "default": [
+        "Title",
+        "WLR"
+       ],
+       "options": [
+        "Title",
+        "WLR",
+        "Wins",
+        "Losses",
+        "KDR",
+        "Kills",
+        "Winstreak",
+        "Best winstreak"
+       ],
+       "labels": [
+        "Title",
+        "WLR",
+        "Wins",
+        "Losses",
+        "KDR",
+        "Kills",
+        "Winstreak",
+        "Best winstreak"
+       ],
+       "max": 3
+      }
+     ]
+    },
+    {
+     "key": "skywars",
+     "label": "SkyWars",
+     "description": "",
+     "layout": "list",
+     "folded": true,
+     "columns": [],
+     "settings": [
+      {
+       "key": "skywars.tab",
+       "type": "columns",
+       "label": "Tab columns",
+       "description": "Drag to reorder",
+       "default": [
+        "Level",
+        "KDR",
+        "WLR",
+        "Wins"
+       ],
+       "options": [
+        "Level",
+        "KDR",
+        "WLR",
+        "Kills",
+        "Wins",
+        "Deaths",
+        "Losses",
+        "Heads",
+        "Network level",
+        "Karma",
+        "Achievement points",
+        "Quests",
+        "First login",
+        "Ranks gifted",
+        "Guild"
+       ],
+       "labels": [
+        "Level",
+        "KDR",
+        "WLR",
+        "Kills",
+        "Wins",
+        "Deaths",
+        "Losses",
+        "Heads",
+        "Network level",
+        "Karma",
+        "Achievement points",
+        "Quests",
+        "First login",
+        "Ranks gifted",
+        "Guild"
+       ],
+       "max": 6,
+       "columns": [
+        {
+         "heading": "Lvl",
+         "group": "SkyWars",
+         "samples": [
+          "§6[24⋆]",
+          "§f[13⋆]",
+          "§7[5⋆]"
+         ]
+        },
+        {
+         "heading": "KDR",
+         "group": "SkyWars",
+         "samples": [
+          "§62.29",
+          "§a0.90",
+          "§70.40"
+         ]
+        },
+        {
+         "heading": "WLR",
+         "group": "SkyWars",
+         "samples": [
+          "§40.58",
+          "§e0.16",
+          "§a0.05"
+         ]
+        },
+        {
+         "heading": "Kills",
+         "group": "SkyWars",
+         "samples": [
+          "§69,400",
+          "§21,800",
+          "§f120"
+         ]
+        },
+        {
+         "heading": "Wins",
+         "group": "SkyWars",
+         "samples": [
+          "§62,300",
+          "§2310",
+          "§715"
+         ]
+        },
+        {
+         "heading": "Deaths",
+         "group": "SkyWars",
+         "samples": [
+          "§74,100",
+          "§72,000",
+          "§7300"
+         ]
+        },
+        {
+         "heading": "Losses",
+         "group": "SkyWars",
+         "samples": [
+          "§74,000",
+          "§71,900",
+          "§7290"
+         ]
+        },
+        {
+         "heading": "Heads",
+         "group": "SkyWars",
+         "samples": [
+          "§e3,200",
+          "§f240",
+          "§74"
+         ]
+        },
+        {
+         "heading": "NWL",
+         "group": "Player",
+         "samples": [
+          "§6147",
+          "§e82",
+          "§a28"
+         ]
+        },
+        {
+         "heading": "Karma",
+         "group": "Player",
+         "samples": [
+          "§d9,500,000",
+          "§d2,100,000",
+          "§d140,000"
+         ]
+        },
+        {
+         "heading": "AP",
+         "group": "Player",
+         "samples": [
+          "§69,870",
+          "§24,310",
+          "§f1,020"
+         ]
+        },
+        {
+         "heading": "Quests",
+         "group": "Player",
+         "samples": [
+          "§61,420",
+          "§2380",
+          "§f40"
+         ]
+        },
+        {
+         "heading": "Joined",
+         "group": "Player",
+         "samples": [
+          "§72014",
+          "§72019",
+          "§72023"
+         ]
+        },
+        {
+         "heading": "Gifted",
+         "group": "Player",
+         "samples": [
+          "§712",
+          "§70",
+          "§70"
+         ]
+        },
+        {
+         "heading": "Guild",
+         "group": "Guild",
+         "samples": [
+          "§6[PRSM]",
+          "§3[SKY]",
+          "§8-"
+         ],
+         "warning": "Guild needs one more Hypixel lookup per player (guildmates share one). Add it?"
+        }
+       ]
+      },
+      {
+       "key": "skywars.nametags",
+       "type": "picks",
+       "label": "Stats above names",
+       "description": "",
+       "default": [
+        "Level",
+        "KDR"
+       ],
+       "options": [
+        "Level",
+        "KDR",
+        "WLR",
+        "Kills",
+        "Wins",
+        "Deaths",
+        "Losses",
+        "Heads"
+       ],
+       "labels": [
+        "Level",
+        "KDR",
+        "WLR",
+        "Kills",
+        "Wins",
+        "Deaths",
+        "Losses",
+        "Heads"
+       ],
+       "max": 3
+      }
+     ]
+    },
+    {
+     "key": "monthly",
+     "label": "Monthly stats",
+     "description": "For the Monthly columns. Aurora is used first",
+     "layout": "list",
+     "folded": true,
+     "columns": [],
+     "settings": [
+      {
+       "key": "monthly.period",
+       "type": "choice",
+       "label": "Period",
+       "description": "Which days the monthly columns count",
+       "default": "Last 30 days",
+       "options": [
+        "Last 30 days",
+        "This month"
+       ],
+       "labels": [
+        "Last 30 days",
+        "This month"
+       ]
+      },
+      {
+       "key": "monthly.source-aurora",
+       "type": "source",
+       "label": "Aurora",
+       "description": "",
+       "source": "aurora"
+      },
+      {
+       "key": "monthly.source-urchin",
+       "type": "source",
+       "label": "Urchin",
+       "description": "",
+       "source": "urchin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nicks",
+   "title": "Nicks",
+   "subtitle": "Spots nicked players and finds who they are",
+   "icon": "person",
+   "group": "Built-in",
+   "toggleable": true,
+   "sections": [
+    {
+     "key": "general",
+     "label": "General",
+     "description": "",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "general.skins",
+       "type": "toggle",
+       "label": "Skin check",
+       "description": "Finds who a nick is from their skin",
+       "default": true
+      },
+      {
+       "key": "general.blocks",
+       "type": "toggle",
+       "label": "Block list",
+       "description": "Reads your /block list now and then to name nicks you blocked",
+       "default": false
+      },
+      {
+       "key": "general.labels",
+       "type": "toggle",
+       "label": "Labels in tab",
+       "description": "[NICK], or their real name once found",
+       "default": true
+      },
+      {
+       "key": "general.tags",
+       "type": "toggle",
+       "label": "Labels above names",
+       "description": "The same label over their head",
+       "default": false
+      }
+     ]
+    },
+    {
+     "key": "sources",
+     "label": "External sources",
+     "description": "Each needs your key",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "sources.source-aurora",
+       "type": "source",
+       "label": "Aurora",
+       "description": "",
+       "source": "aurora"
+      },
+      {
+       "key": "sources.numbers",
+       "type": "toggle",
+       "label": "Number denicker",
+       "description": "Names nicks from the numbers in kill and bed lines",
+       "default": true
+      },
+      {
+       "key": "sources.range",
+       "type": "choice",
+       "label": "Number range",
+       "description": "How far off a number may be",
+       "default": "200",
+       "options": [
+        "100",
+        "200",
+        "500",
+        "1000"
+       ],
+       "labels": [
+        "100",
+        "200",
+        "500",
+        "1000"
+       ]
+      },
+      {
+       "key": "sources.source-denicker",
+       "type": "source",
+       "label": "Denicker",
+       "description": "",
+       "source": "denicker"
+      },
+      {
+       "key": "sources.denicker",
+       "type": "toggle",
+       "label": "Denicker API",
+       "description": "Looks nicks up in the Denicker database",
+       "default": true
+      },
+      {
+       "key": "sources.submit",
+       "type": "toggle",
+       "label": "Submit to Denicker",
+       "description": "Sends nicks named from skins and numbers, if your key can add nicks",
+       "default": false
+      }
+     ]
+    },
+    {
+     "key": "alerts",
+     "label": "Alerts",
+     "description": "Where each alert shows",
+     "layout": "list",
+     "folded": false,
+     "columns": [
+      "Card",
+      "Chat",
+      "Sound",
+      "Party chat"
+     ],
+     "settings": [
+      {
+       "key": "alerts.nick-card",
+       "type": "toggle",
+       "label": "Nick: Card",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.nick-chat",
+       "type": "toggle",
+       "label": "Nick: Chat",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.nick-sound",
+       "type": "toggle",
+       "label": "Nick: Sound",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.nick-party",
+       "type": "toggle",
+       "label": "Nick: Party chat",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.named-card",
+       "type": "toggle",
+       "label": "Nick named: Card",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.named-chat",
+       "type": "toggle",
+       "label": "Nick named: Chat",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.named-sound",
+       "type": "toggle",
+       "label": "Nick named: Sound",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.named-party",
+       "type": "toggle",
+       "label": "Nick named: Party chat",
+       "description": "",
+       "default": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags",
+   "title": "Blacklist Tags",
+   "subtitle": "Who in your game is on a blacklist, from your own keys",
+   "icon": "tag",
+   "group": "Built-in",
+   "toggleable": true,
+   "sections": [
+    {
+     "key": "general",
+     "label": "General",
+     "description": "",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "general.icons",
+       "type": "toggle",
+       "label": "Icons in tab",
+       "description": "A tag's icon after their name",
+       "default": true
+      },
+      {
+       "key": "general.above",
+       "type": "toggle",
+       "label": "Icons above names",
+       "description": "The same icons over their head",
+       "default": false
+      },
+      {
+       "key": "general.score",
+       "type": "toggle",
+       "label": "Sniper score",
+       "description": "Tints risky players' rows in tab: light red from 50, dark from 150",
+       "default": true
+      },
+      {
+       "key": "general.verified",
+       "type": "toggle",
+       "label": "Checked tags only",
+       "description": "Leaves out automatic and unconfirmed tags",
+       "default": false
+      },
+      {
+       "key": "general.dcstart",
+       "type": "toggle",
+       "label": "Disconnects at game start",
+       "description": "At game start, says which risky players often disconnect",
+       "default": false
+      }
+     ]
+    },
+    {
+     "key": "sources",
+     "label": "Blacklists",
+     "description": "Urchin, Tricklist and Xadia need your key",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "sources.source-urchin",
+       "type": "source",
+       "label": "Urchin",
+       "description": "",
+       "source": "urchin"
+      },
+      {
+       "key": "sources.source-aurora",
+       "type": "source",
+       "label": "Aurora",
+       "description": "",
+       "source": "aurora"
+      },
+      {
+       "key": "sources.source-tricklist",
+       "type": "source",
+       "label": "Tricklist",
+       "description": "",
+       "source": "tricklist"
+      },
+      {
+       "key": "sources.source-xadia",
+       "type": "source",
+       "label": "Xadia",
+       "description": "",
+       "source": "xadia"
+      }
+     ]
+    },
+    {
+     "key": "alerts",
+     "label": "Alerts",
+     "description": "Where each alert shows",
+     "layout": "list",
+     "folded": false,
+     "columns": [
+      "Card",
+      "Chat",
+      "Sound",
+      "Party chat"
+     ],
+     "settings": [
+      {
+       "key": "alerts.tagged-card",
+       "type": "toggle",
+       "label": "Tagged: Card",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.tagged-chat",
+       "type": "toggle",
+       "label": "Tagged: Chat",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.tagged-sound",
+       "type": "toggle",
+       "label": "Tagged: Sound",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.tagged-party",
+       "type": "toggle",
+       "label": "Tagged: Party chat",
+       "description": "",
+       "default": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lobby",
+   "title": "Pregame",
+   "subtitle": "Parties and nicks in your Bed Wars lobby; Auto Dodge",
+   "icon": "hourglass",
+   "group": "Built-in",
+   "toggleable": true,
+   "sections": [
+    {
+     "key": "parties",
+     "label": "Party counter",
+     "description": "Parties that join your Bed Wars lobby",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "parties.joins",
+       "type": "toggle",
+       "label": "Party joins",
+       "description": "Says when a party joins, and how big it is",
+       "default": true
+      },
+      {
+       "key": "parties.leaves",
+       "type": "toggle",
+       "label": "Party leaves",
+       "description": "Says when a party leaves",
+       "default": false
+      },
+      {
+       "key": "parties.nicks",
+       "type": "toggle",
+       "label": "Nick joins",
+       "description": "Says when a nick joins",
+       "default": true
+      },
+      {
+       "key": "parties.window",
+       "type": "choice",
+       "label": "Party window",
+       "description": "Join lines this close together count as one party",
+       "default": "100 ms",
+       "options": [
+        "50 ms",
+        "75 ms",
+        "100 ms",
+        "150 ms",
+        "200 ms",
+        "300 ms"
+       ],
+       "labels": [
+        "50 ms",
+        "75 ms",
+        "100 ms",
+        "150 ms",
+        "200 ms",
+        "300 ms"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "dodge",
+     "label": "Auto dodge",
+     "description": "Leaves the lobby for you when one of these joins. Never in the last 2 seconds",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "dodge.on",
+       "type": "toggle",
+       "label": "Auto dodge",
+       "description": "Master switch for the dodges below",
+       "default": false
+      },
+      {
+       "key": "dodge.parties",
+       "type": "toggle",
+       "label": "Parties",
+       "description": "Dodges when a party joins",
+       "default": false
+      },
+      {
+       "key": "dodge.partysize",
+       "type": "choice",
+       "label": "Party size",
+       "description": "How big a party it dodges",
+       "default": "3+",
+       "options": [
+        "2+",
+        "3+",
+        "4+"
+       ],
+       "labels": [
+        "2+",
+        "3+",
+        "4+"
+       ]
+      },
+      {
+       "key": "dodge.nicks",
+       "type": "toggle",
+       "label": "Nicks",
+       "description": "Dodges when nicks are in the lobby",
+       "default": false
+      },
+      {
+       "key": "dodge.nickcount",
+       "type": "choice",
+       "label": "Nick count",
+       "description": "How many nicks it dodges",
+       "default": "1+",
+       "options": [
+        "1+",
+        "2+",
+        "3+",
+        "4+"
+       ],
+       "labels": [
+        "1+",
+        "2+",
+        "3+",
+        "4+"
+       ]
+      },
+      {
+       "key": "dodge.open",
+       "type": "toggle",
+       "label": "Lobby had players",
+       "description": "Dodges when players were in the lobby before you",
+       "default": false
+      },
+      {
+       "key": "dodge.opencount",
+       "type": "choice",
+       "label": "Players there",
+       "description": "How many players it dodges",
+       "default": "2+",
+       "options": [
+        "1+",
+        "2+",
+        "3+",
+        "4+"
+       ],
+       "labels": [
+        "1+",
+        "2+",
+        "3+",
+        "4+"
+       ]
+      },
+      {
+       "key": "dodge.split",
+       "type": "toggle",
+       "label": "Party left behind",
+       "description": "Dodges when your party doesn't all make it in",
+       "default": false
+      },
+      {
+       "key": "dodge.command",
+       "type": "choice",
+       "label": "Dodge with",
+       "description": "The command used to dodge",
+       "default": "/l",
+       "options": [
+        "/l",
+        "/limbo"
+       ],
+       "labels": [
+        "/l",
+        "/limbo"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "partychat",
+     "label": "Party chat",
+     "description": "Only while you're in a party",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "partychat.dodges",
+       "type": "toggle",
+       "label": "Dodge notices",
+       "description": "Says why you dodged in party chat",
+       "default": false
+      },
+      {
+       "key": "partychat.count",
+       "type": "toggle",
+       "label": "Dodge count",
+       "description": "Says how many dodges it took once a game starts",
+       "default": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anticheat",
+   "title": "Anticheat",
+   "subtitle": "Flags cheaters in your Bed Wars games",
+   "icon": "shield",
+   "group": "Built-in",
+   "toggleable": true,
+   "sections": [
+    {
+     "key": "checks",
+     "label": "Checks",
+     "description": "What it flags",
+     "layout": "tiles",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "checks.eagle",
+       "type": "toggle",
+       "label": "Eagle",
+       "description": "Crouching for 1-3 ticks at every block while bridging",
+       "default": true
+      },
+      {
+       "key": "checks.scaffold",
+       "type": "toggle",
+       "label": "Scaffold",
+       "description": "Keep-Y, fast backwards bridging, impossible aim or safewalk",
+       "default": true
+      },
+      {
+       "key": "checks.fastmine",
+       "type": "toggle",
+       "label": "FastMine",
+       "description": "Breaking blocks faster than possible",
+       "default": true
+      },
+      {
+       "key": "checks.autotool",
+       "type": "toggle",
+       "label": "Auto Tool",
+       "description": "The right tool in hand the tick mining starts",
+       "default": true
+      },
+      {
+       "key": "checks.breakdelay",
+       "type": "toggle",
+       "label": "No Break Delay",
+       "description": "Starting the next block right after a break",
+       "default": true
+      },
+      {
+       "key": "checks.timer",
+       "type": "toggle",
+       "label": "Timer",
+       "description": "Frozen in mid-air, then carrying on from the same spot",
+       "default": true
+      },
+      {
+       "key": "checks.stasis",
+       "type": "toggle",
+       "label": "Stasis",
+       "description": "Hanging still in mid-air while turning or placing",
+       "default": true
+      },
+      {
+       "key": "checks.displace",
+       "type": "toggle",
+       "label": "KB Displace",
+       "description": "Head turning away at a hit to aim the knockback",
+       "default": true
+      },
+      {
+       "key": "checks.killaura",
+       "type": "toggle",
+       "label": "Kill Aura",
+       "description": "Head snapping between players in reach while hitting",
+       "default": true
+      },
+      {
+       "key": "checks.antifireball",
+       "type": "toggle",
+       "label": "Anti Fireball",
+       "description": "Head snapping onto a fireball to hit it back",
+       "default": true
+      },
+      {
+       "key": "checks.autoblock",
+       "type": "toggle",
+       "label": "AutoBlock",
+       "description": "Sword unblocked for just one tick at each hit",
+       "default": true
+      },
+      {
+       "key": "checks.blockhit",
+       "type": "toggle",
+       "label": "Auto Block-Hit",
+       "description": "Blocking right after nearly every hit, same timing",
+       "default": true
+      },
+      {
+       "key": "checks.autodefend",
+       "type": "toggle",
+       "label": "Auto Defend",
+       "description": "Covering a bed faster than by hand",
+       "default": true
+      },
+      {
+       "key": "checks.autoclutch",
+       "type": "toggle",
+       "label": "Auto Clutch",
+       "description": "Catching a fall with a head snap and fast blocks",
+       "default": true
+      },
+      {
+       "key": "checks.autoblockin",
+       "type": "toggle",
+       "label": "Auto Block-In",
+       "description": "Walls around themselves faster than by hand",
+       "default": true
+      },
+      {
+       "key": "checks.jumpreset",
+       "type": "toggle",
+       "label": "Jump Reset",
+       "description": "Jumping the exact tick knockback lands, nearly every hit",
+       "default": true
+      }
+     ]
+    },
+    {
+     "key": "alerts",
+     "label": "Alerts",
+     "description": "Where each alert shows",
+     "layout": "list",
+     "folded": false,
+     "columns": [
+      "Card",
+      "Chat",
+      "Sound",
+      "Party chat"
+     ],
+     "settings": [
+      {
+       "key": "alerts.cheat-card",
+       "type": "toggle",
+       "label": "Cheat: Card",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.cheat-chat",
+       "type": "toggle",
+       "label": "Cheat: Chat",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.cheat-sound",
+       "type": "toggle",
+       "label": "Cheat: Sound",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.cheat-party",
+       "type": "toggle",
+       "label": "Cheat: Party chat",
+       "description": "",
+       "default": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "helpers",
+   "title": "Helpers",
+   "subtitle": "Timers and status lines for your Bed Wars game",
+   "icon": "clock",
+   "group": "Built-in",
+   "toggleable": true,
+   "sections": [
+    {
+     "key": "timers",
+     "label": "Timers",
+     "description": "At the bottom of the tab list",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "timers.gens",
+       "type": "toggle",
+       "label": "Generator timers",
+       "description": "Next diamond and emerald, and their tier",
+       "default": true
+      },
+      {
+       "key": "timers.events",
+       "type": "toggle",
+       "label": "Event timers",
+       "description": "When beds go, sudden death and the game ends",
+       "default": false
+      }
+     ]
+    },
+    {
+     "key": "strip",
+     "label": "Action bar",
+     "description": "One line above your hotbar",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "strip.traps",
+       "type": "toggle",
+       "label": "Trap status",
+       "description": "Your team's traps, in order",
+       "default": true
+      },
+      {
+       "key": "strip.upgrades",
+       "type": "toggle",
+       "label": "Team upgrades",
+       "description": "What your team has bought",
+       "default": false
+      },
+      {
+       "key": "strip.effects",
+       "type": "toggle",
+       "label": "Effect timers",
+       "description": "Speed, Jump Boost, Invisibility, Mining Fatigue and Magic Milk",
+       "default": true
+      },
+      {
+       "key": "strip.team",
+       "type": "toggle",
+       "label": "Team status",
+       "description": "Teammates respawning, out or disconnected",
+       "default": false
+      }
+     ]
+    },
+    {
+     "key": "shop",
+     "label": "Shop",
+     "description": "",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "shop.helper",
+       "type": "toggle",
+       "label": "Shop helper",
+       "description": "Dims what you can't afford, marks what you have",
+       "default": true
+      },
+      {
+       "key": "shop.middle",
+       "type": "toggle",
+       "label": "Middle-click in shops",
+       "description": "Clicks never pick up the item",
+       "default": false
+      }
+     ]
+    },
+    {
+     "key": "alerts",
+     "label": "Alerts",
+     "description": "Where each alert shows",
+     "layout": "list",
+     "folded": false,
+     "columns": [
+      "Card",
+      "Chat",
+      "Sound",
+      "Party chat"
+     ],
+     "settings": [
+      {
+       "key": "alerts.teamplays-card",
+       "type": "toggle",
+       "label": "Teammate finals and beds: Card",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.teamplays-chat",
+       "type": "toggle",
+       "label": "Teammate finals and beds: Chat",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.teamplays-sound",
+       "type": "toggle",
+       "label": "Teammate finals and beds: Sound",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.teamplays-party",
+       "type": "toggle",
+       "label": "Teammate finals and beds: Party chat",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.teamkills-card",
+       "type": "toggle",
+       "label": "Teammate kills: Card",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.teamkills-chat",
+       "type": "toggle",
+       "label": "Teammate kills: Chat",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.teamkills-sound",
+       "type": "toggle",
+       "label": "Teammate kills: Sound",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.teamkills-party",
+       "type": "toggle",
+       "label": "Teammate kills: Party chat",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.effectends-card",
+       "type": "toggle",
+       "label": "Effect running out: Card",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.effectends-chat",
+       "type": "toggle",
+       "label": "Effect running out: Chat",
+       "description": "",
+       "default": false
+      },
+      {
+       "key": "alerts.effectends-sound",
+       "type": "toggle",
+       "label": "Effect running out: Sound",
+       "description": "",
+       "default": true
+      },
+      {
+       "key": "alerts.effectends-party",
+       "type": "toggle",
+       "label": "Effect running out: Party chat",
+       "description": "",
+       "default": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visuals",
+   "title": "Visuals",
+   "subtitle": "Chat tabs, search, faces and cleanup; hotbar and hitboxes",
+   "icon": "eye",
+   "group": "Built-in",
+   "toggleable": true,
+   "sections": [
+    {
+     "key": "chat",
+     "label": "Chat",
+     "description": "",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "chat.tabs",
+       "type": "toggle",
+       "label": "Chat tabs",
+       "description": "Tabs over the chat box: All, Party and Guild",
+       "default": true
+      },
+      {
+       "key": "chat.search",
+       "type": "toggle",
+       "label": "Chat search",
+       "description": "A Search tab that finds recent messages as you type",
+       "default": true
+      },
+      {
+       "key": "chat.heads",
+       "type": "toggle",
+       "label": "Chat heads",
+       "description": "Player faces before their messages",
+       "default": false
+      }
+     ]
+    },
+    {
+     "key": "cleaner",
+     "label": "Chat cleaner",
+     "description": "",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "cleaner.short",
+       "type": "toggle",
+       "label": "Short channel names",
+       "description": "Party, Guild and Friend become P, G and F",
+       "default": false
+      },
+      {
+       "key": "cleaner.joins",
+       "type": "toggle",
+       "label": "Hide lobby joins",
+       "description": "Lines like \"[MVP+] Name joined the lobby!\"",
+       "default": true
+      },
+      {
+       "key": "cleaner.ads",
+       "type": "toggle",
+       "label": "Hide ads",
+       "description": "Store links and Watchdog reports",
+       "default": true
+      },
+      {
+       "key": "cleaner.gg",
+       "type": "toggle",
+       "label": "Hide gg messages",
+       "description": "Players saying only gg or gf",
+       "default": false
+      },
+      {
+       "key": "cleaner.white",
+       "type": "toggle",
+       "label": "White chat",
+       "description": "Chat from players without a rank in white",
+       "default": false
+      }
+     ]
+    },
+    {
+     "key": "game",
+     "label": "In game",
+     "description": "",
+     "layout": "list",
+     "folded": false,
+     "columns": [],
+     "settings": [
+      {
+       "key": "game.hotbar",
+       "type": "toggle",
+       "label": "Hotbar slide",
+       "description": "The selection box slides between slots",
+       "default": false
+      },
+      {
+       "key": "game.hitboxes",
+       "type": "toggle",
+       "label": "Team hitboxes",
+       "description": "Hitboxes (F3+B) in each player's team colour, arrows in their shooter's",
+       "default": false
+      },
+      {
+       "key": "game.storead",
+       "type": "toggle",
+       "label": "Hide store ad",
+       "description": "Takes the STORE.HYPIXEL.NET line out of the tab list",
+       "default": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "catalog",
+   "title": "Get plugins",
+   "subtitle": "Plugins approved on the Prism website.",
+   "icon": "plus",
+   "note": "Plugins approved on this website show up here, to install in one click."
+  }
+ ],
+ "sources": [
+  {
+   "id": "hypixel",
+   "label": "Hypixel",
+   "what": "Player stats",
+   "whats": {
+    "Prism": "Player stats"
+   },
+   "host": "api.hypixel.net",
+   "needsKey": true,
+   "canTest": true,
+   "enabled": true,
+   "users": "Stats, Blacklist Tags"
+  },
+  {
+   "id": "mojang",
+   "label": "Mojang",
+   "what": "Players' names to accounts",
+   "whats": {
+    "Nicks": "Players' names to accounts"
+   },
+   "host": "api.mojang.com",
+   "needsKey": false,
+   "canTest": false,
+   "enabled": true,
+   "users": "Nicks"
+  },
+  {
+   "id": "aurora",
+   "label": "Aurora",
+   "what": "Monthly stats, and stats without a Hypixel key, number denicker, blacklist tags",
+   "whats": {
+    "Stats": "Monthly stats, and stats without a Hypixel key",
+    "Nicks": "Number denicker",
+    "Blacklist Tags": "Blacklist tags"
+   },
+   "host": "api.bordic.xyz",
+   "needsKey": true,
+   "canTest": true,
+   "enabled": true,
+   "users": "Stats, Nicks, Blacklist Tags"
+  },
+  {
+   "id": "urchin",
+   "label": "Urchin",
+   "what": "Monthly stats, blacklist tags",
+   "whats": {
+    "Stats": "Monthly stats",
+    "Blacklist Tags": "Blacklist tags"
+   },
+   "host": "api.urchin.gg",
+   "needsKey": true,
+   "canTest": true,
+   "enabled": true,
+   "users": "Stats, Blacklist Tags"
+  },
+  {
+   "id": "denicker",
+   "label": "Denicker",
+   "what": "Nick lookups",
+   "whats": {
+    "Nicks": "Nick lookups"
+   },
+   "host": "http://denicker.ignorelist.com:5025",
+   "needsKey": true,
+   "canTest": true,
+   "enabled": true,
+   "users": "Nicks"
+  },
+  {
+   "id": "tricklist",
+   "label": "Tricklist",
+   "what": "Blacklist tags",
+   "whats": {
+    "Blacklist Tags": "Blacklist tags"
+   },
+   "host": "trickapi.duckdns.org",
+   "needsKey": true,
+   "canTest": true,
+   "enabled": true,
+   "users": "Blacklist Tags"
+  },
+  {
+   "id": "xadia",
+   "label": "Xadia",
+   "what": "Blacklist tags",
+   "whats": {
+    "Blacklist Tags": "Blacklist tags"
+   },
+   "host": "xadia.club",
+   "needsKey": true,
+   "canTest": true,
+   "enabled": true,
+   "users": "Blacklist Tags"
+  }
+ ]
+}

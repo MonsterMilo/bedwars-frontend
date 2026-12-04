@@ -154,12 +154,20 @@ const MAP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function catOfEntry (e) {
   // Only ever played as Duels, 4v4 or a Dreams mode (they aren't on the rotation list): those categories.
   const modes = (e.map && e.map.modes) || []
-  if (modes.length && modes.every(isDuels)) return 'duels'
-  if (modes.length && modes.every(is4v4)) return 'v4'
+  // Hypixel shares maps between Duels and 4v4 (Cabins, Cannon): played in 4v4 at all = a 4v4 map (Milo 2026-12-04).
+  if (modes.length && modes.every(m => isDuels(m) || is4v4(m))) return modes.some(is4v4) ? 'v4' : 'duels'
   if ((modes.length && modes.every(isDream)) || (!e.r && DREAM_MAPS.has(norm(e.name)))) return 'dream'
   if (e.r && e.r.season) return 'event'
   if (e.r) return e.r.teams === 8 ? 'eight' : 'four'
   return 'other'
+}
+// Every category it shows in: its own, plus Duels / 4v4 when it was also played there (Mirage: Rush Duels too).
+function catsOfEntry (e) {
+  const modes = (e.map && e.map.modes) || []
+  const cats = [catOfEntry(e)]
+  if (modes.some(isDuels) && !cats.includes('duels')) cats.push('duels')
+  if (modes.some(is4v4) && !cats.includes('v4')) cats.push('v4')
+  return cats
 }
 // Which of the four buttons above the grid it belongs to (besides "All").
 function haveOfEntry (e) {
@@ -200,7 +208,7 @@ async function showList () {
     entries.push({ name: m.name, map: m, r })
   }
   for (const r of rotation.maps || []) if (!have.has(norm(r.name))) entries.push({ name: r.name, map: null, r })
-  for (const e of entries) { e.cat = catOfEntry(e); e.have = haveOfEntry(e); e.key = norm(e.name + ' ' + (e.r && e.r.aka || '')) }
+  for (const e of entries) { e.cats = catsOfEntry(e); e.cat = e.cats[0]; e.have = haveOfEntry(e); e.key = norm(e.name + ' ' + (e.r && e.r.aka || '')) }
 
   const need = entries.filter(e => e.have === 'need').length
   $('tally').innerHTML = known
@@ -266,7 +274,7 @@ async function showList () {
     const sub = document.createElement('span'); sub.className = 'sub'
     const kind = document.createElement('span'); kind.textContent = CATS.find(c => c.id === e.cat).name.replace(/ maps$/, '')
     const st = document.createElement('span')
-    if (e.cat === 'duels') { st.hidden = true } else if (e.map && e.map.stats && !e.map.stats.complete) { st.className = 'st maybe'; st.textContent = 'Edges unsure'; st.title = 'Parts of it were only seen after the start. Another game on it fixes that.' } else if (NO_ROTATION.has(e.cat)) { st.hidden = true } else if (!e.r) { st.className = 'st unseen'; st.textContent = 'Not on the list' } else if (e.r.in) { st.className = 'st sure'; st.textContent = e.r.season ? 'On now' : 'In rotation' } else { st.className = 'st unseen'; st.textContent = 'Out of rotation' }
+    if (e.cat === 'duels' || state.cat === 'duels') { st.hidden = true } else if (e.map && e.map.stats && !e.map.stats.complete) { st.className = 'st maybe'; st.textContent = 'Edges unsure'; st.title = 'Parts of it were only seen after the start. Another game on it fixes that.' } else if (NO_ROTATION.has(e.cat) || NO_ROTATION.has(state.cat)) { st.hidden = true } else if (!e.r) { st.className = 'st unseen'; st.textContent = 'Not on the list' } else if (e.r.in) { st.className = 'st sure'; st.textContent = e.r.season ? 'On now' : 'In rotation' } else { st.className = 'st unseen'; st.textContent = 'Out of rotation' }
     sub.append(kind, st)
     meta.append(nm, sub)
     a.append(thumb, meta)
@@ -276,7 +284,7 @@ async function showList () {
   function render () {
     for (const b of document.querySelectorAll('.cat')) {
       b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat))
-      const n = entries.filter(e => (b.dataset.cat === 'all' || e.cat === b.dataset.cat) && inHave(e)).length
+      const n = entries.filter(e => (b.dataset.cat === 'all' || e.cats.includes(b.dataset.cat)) && inHave(e)).length
       b.querySelector('.n').textContent = n
       b.hidden = !n && b.dataset.cat !== 'all' && b.dataset.cat !== state.cat
     }
@@ -287,7 +295,7 @@ async function showList () {
     const cat = CATS.find(c => c.id === state.cat)
     $('heading').textContent = state.cat === 'all' ? HAVES[state.have] : cat.name
     const shown = entries
-      .filter(e => (state.cat === 'all' || e.cat === state.cat) && inHave(e) && (!state.q || e.key.includes(state.q)))
+      .filter(e => (state.cat === 'all' || e.cats.includes(state.cat)) && inHave(e) && (!state.q || e.key.includes(state.q)))
       .sort((a, b) => (!!b.map - !!a.map) || a.name.localeCompare(b.name))
     const grid = $('grid')
     grid.textContent = ''

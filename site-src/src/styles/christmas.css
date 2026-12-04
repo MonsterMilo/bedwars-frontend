@@ -49,28 +49,8 @@ html[data-surface="light"] .xm-flake { background-image: url("data:image/svg+xml
 .xm-shard.g { --c: #3ee07a; } .xm-shard.y { --c: #ffcf4a; } .xm-shard.b { --c: #5bb8ff; }
 .xm-confetti { width: 6px; height: 10px; margin: -5px -3px; border-radius: 1px; background: #ff4b5c; }
 .xm-confetti.g { background: #3ee07a; } .xm-confetti.y { background: #ffcf4a; } .xm-confetti.w { background: #f4f8ff; }
-.xm-sparkle { position: fixed; z-index: 44; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: radial-gradient(circle, #fff 0 30%, #ffd86b 60%, transparent 70%); }
 .xm-word { white-space: nowrap; font-family: var(--font); font-weight: 800; font-size: 22px; letter-spacing: -0.01em; color: #fff; text-shadow: -2px 0 0 rgba(255,75,92,0.8), 2px 0 0 rgba(62,224,122,0.7), 0 0 18px rgba(255,210,110,0.6); }
 html[data-surface="light"] .xm-word { color: #141824; }
-.xm-gift { width: 18px; height: 16px; margin: -8px 0 0 -9px; border-radius: 2px; background: linear-gradient(90deg, transparent 42%, #ffd24e 42% 58%, transparent 58%), linear-gradient(transparent 40%, #ffd24e 40% 56%, transparent 56%), #c4262e; }
-
-/* Santa's sleigh. */
-.xm-sleigh { position: fixed; left: 0; top: 0; z-index: 45; cursor: pointer; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.35)); }
-.xm-sleigh-svg { display: block; width: 100%; height: auto; }
-.xm-deer { animation: xm-gallop 0.5s ease-in-out infinite; }
-.xm-nose { animation: xm-nose 1.2s ease-in-out infinite; }
-@keyframes xm-gallop { 50% { transform: translateY(-3px); } }
-@keyframes xm-nose { 50% { fill: #ff9a9a; } }
-/* Legs gallop from the hip; front and back pairs swing opposite ways. */
-.xm-leg { transform-box: fill-box; transform-origin: 50% 0; animation: xm-legf 0.5s ease-in-out infinite; }
-.xm-leg.lb { animation-name: xm-legb; }
-.xm-leg.far { animation-delay: -0.12s; }
-@keyframes xm-legf { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-22deg); } }
-@keyframes xm-legb { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(24deg); } }
-.xm-glow { animation: xm-glow 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes xm-glow { 50% { opacity: 0.55; transform: scale(0.8); } }
-.xm-lamp { animation: xm-glow 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-html[data-motion="reduce"] .xm-leg, html[data-motion="reduce"] .xm-glow, html[data-motion="reduce"] .xm-lamp { animation: none; }
 
 /* Today's hidden present, sitting on the snow on top of a panel. */
 .xm-present { --c: #c4262e; position: absolute; z-index: 3; right: 26px; top: -19px; width: 28px; height: 22px; padding: 0; border: 0; border-radius: 3px 3px 0 0; cursor: pointer;

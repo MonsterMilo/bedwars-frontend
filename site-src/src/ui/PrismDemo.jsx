@@ -2,13 +2,42 @@
 // (src/data/prism-demo.json, made by tools/prism-demo.mjs). Everything can be looked through; only
 // Theme changes anything. Sizes are in the game's GUI units (--u), so it matches the real menu.
 import { useState, useEffect, useRef, useMemo } from 'preact/hooks';
-import DATA from '../data/prism-demo.json';
+import BUNDLED from '../data/prism-demo.json';
 import { parseCodes } from '../lib/mc.js';
 import { read, write } from '../lib/storage.js';
+import { get } from '../lib/api.js';
 
-const THEMES = DATA.themes;
-const PAGES = DATA.pages;
-const SOURCES = DATA.sources;
+// The bundled copy shows at once; the newest release's (made by its release job) replaces it once
+// the backend answers.
+let DATA = BUNDLED, THEMES = DATA.themes, PAGES = DATA.pages, SOURCES = DATA.sources;
+const usable = d => d && typeof d.version === 'string' && Array.isArray(d.themes) && d.themes.length > 0
+  && Array.isArray(d.pages) && d.pages.length > 0 && Array.isArray(d.sources);
+function useNewest() {
+  const [, setVersion] = useState(DATA.version);
+  useEffect(() => {
+    let live = true;
+    get('/site/prism/demo', { maxAge: 5 * 60_000 }).then(r => {
+      if (!live || !usable(r && r.demo) || r.demo.version === DATA.version) return;
+      DATA = r.demo; THEMES = DATA.themes; PAGES = DATA.pages; SOURCES = DATA.sources;
+      setVersion(DATA.version);
+    }).catch(() => {});   // the bundled copy stays
+    return () => { live = false; };
+  }, []);
+}
+
+// Off while a toggle or source it needs is off (greyed out, like in the game). Values are the defaults.
+function active(s, page) {
+  let cur = s;
+  for (let i = 0; i < 8 && cur; i++) {
+    if (cur.needsSource && SOURCES.some(r => r.id === cur.needsSource && !r.enabled)) return false;
+    if (!cur.needs) return true;
+    const parent = (page.sections || []).flatMap(sec => sec.settings).find(x => x.key === cur.needs);
+    if (!parent) return true;
+    if (!parent.default) return false;
+    cur = parent;
+  }
+  return true;
+}
 const BODY = 7.5, SMALL = 6.2;
 const KEYS = { 0: 'None', 157: 'Right Ctrl', 184: 'Right Alt', 54: 'Right Shift', 42: 'Left Shift', 29: 'Left Ctrl', 15: 'Tab' };
 const HINT = 'Demo: only Theme changes here';
@@ -178,7 +207,9 @@ function SourceRow({ r, page, card, demo }) {
       <div class="pd-src-top">
         <b>{r.label}</b>
         {r.needsKey && <span class="pd-src-status"><i />No key</span>}
-        <button type="button" class="pd-hit" onClick={demo} aria-label={`${r.label} on`}><Switch on={r.enabled} /></button>
+        {/* on a plugin's page the source has no switch of its own (it's on Sources and keys) */}
+        {card ? <button type="button" class="pd-hit" onClick={demo} aria-label={`${r.label} on`}><Switch on={r.enabled} /></button>
+          : !r.enabled && <button type="button" class="pd-ctrl pd-btn" onClick={demo}>Turn on</button>}
       </div>
       <div class="pd-src-what"><span>{what}</span>{r.users && <span class="pd-faint">Used by {r.users}</span>}</div>
       {r.needsKey && <button type="button" class="pd-key" onClick={demo}>Click and paste your key</button>}
@@ -219,8 +250,9 @@ function Row({ s, page, compact, w, theme, setTheme, demo, tip }) {
     default: break;
   }
   const tipProps = compact && s.description ? tip(s.description) : {};
+  const off = !active(s, page);
   return (
-    <div class={`pd-row${compact ? ' compact' : ''}${below ? ' below' : ''}`} {...tipProps}
+    <div class={`pd-row${compact ? ' compact' : ''}${below ? ' below' : ''}${off ? ' off' : ''}`} {...tipProps}
       onClick={below ? demo : undefined}>
       <div class="pd-head">
         <div class="pd-lab">
@@ -275,7 +307,7 @@ function Section({ sec, page, w, open, onFold, ...rest }) {
           {tiles.length > 0 && (
             <div class="pd-tiles" style={{ '--cols': cols }}>
               {tiles.map(s => (
-                <button type="button" key={s.key} class={`pd-ctrl pd-tile${s.default ? ' on' : ''}`} onClick={rest.demo} aria-pressed={!!s.default}
+                <button type="button" key={s.key} class={`pd-ctrl pd-tile${s.default ? ' on' : ''}${active(s, page) ? '' : ' off'}`} onClick={rest.demo} aria-pressed={!!s.default}
                   {...rest.tip(s.description)}>
                   <span>{s.label}</span><Switch on={!!s.default} />
                 </button>
@@ -313,9 +345,10 @@ const count = n => `${n} ${n === 1 ? 'setting' : 'settings'}`;
 
 // ------------------------------------------------------------------ the menu
 export function PrismDemo() {
+  useNewest();
   const [theme, setThemeState] = useState(() => {
     const t = read('prism-demo-theme');
-    return THEMES.some(x => x.name === t) ? t : 'Frost';
+    return THEMES.some(x => x.name === t) ? t : 'Classic';
   });
   const setTheme = t => { setThemeState(t); write('prism-demo-theme', t); };
   const [pageId, setPageId] = useState('prism');

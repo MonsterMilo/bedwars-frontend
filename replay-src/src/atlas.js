@@ -90,18 +90,23 @@ async function fromSelector () {
   } catch { return [] } finally { if (t) clearTimeout(t) }
 }
 const nameKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '')
+// The selector tags maps: "Dinner Time FESTIVE!" is Dinner Time's holiday version (Milo 2026-12-04).
+const SELECTOR_TAG = /\s+(FESTIVE|NEW)!*\s*$/i
+const untag = (n) => String(n || '').trim().replace(SELECTOR_TAG, '').trim()
 function withSelector (rot, lists) {
   const asOf = Date.parse(rot.asOf || '') || 0
   for (const l of lists) {
     if (!Array.isArray(l.maps) || !l.maps.length || !(Date.parse(l.at) > asOf)) continue
-    const listed = new Map(l.maps.map(n => [nameKey(n), n]))
+    const festive = new Set([...(l.festive || []), ...l.maps.filter(n => /\sFESTIVE!*\s*$/i.test(n))].map(n => nameKey(untag(n))))
+    const listed = new Map(l.maps.map(n => [nameKey(untag(n)), untag(n)]))
     for (const m of rot.maps) {
       if (m.teams !== l.teams) continue
       m.in = listed.has(nameKey(m.name))
       listed.delete(nameKey(m.name))
     }
     // In the selector but not in the player-kept list yet: a new map.
-    for (const n of listed.values()) rot.maps.push({ name: n, teams: l.teams, in: true })
+    // Only seen as a holiday version: a holiday map.
+    for (const n of listed.values()) rot.maps.push(festive.has(nameKey(n)) ? { name: n, teams: l.teams, in: true, season: 'Holidays' } : { name: n, teams: l.teams, in: true })
   }
   return rot
 }

@@ -1,5 +1,5 @@
-// Prism: the public injectable, its download and its plugins. Reads the newest build straight from
-// GitHub releases, so publishing a release there is all it takes to go live.
+// Prism: the public injectable, its download and its plugins. The newest build comes from GitHub
+// releases (through the backend), so publishing a release there is all it takes to go live.
 import '../styles/base.css';
 import '../styles/shell.css';
 import '../styles/common.css';
@@ -16,19 +16,38 @@ const REPO = 'MonsterMilo/prism';
 const REPO_URL = `https://github.com/${REPO}`;
 const ASSET_PREFIX = `${REPO_URL}/releases/download/`;
 
-// Newest published build, pre-releases included (Prism is early). null = none yet.
-async function latestRelease(signal) {
+// Only ever link files that live in this repo's releases.
+function clean(rel) {
+  if (!rel) return null;
+  const assets = (rel.assets || []).filter(a => typeof a.browser_download_url === 'string' && a.browser_download_url.startsWith(ASSET_PREFIX));
+  return { ...rel, assets };
+}
+
+// Straight from GitHub, which allows each connection 60 of these an hour.
+async function fromGithub(signal) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`, {
     signal, headers: { Accept: 'application/vnd.github+json' }, referrerPolicy: 'no-referrer'
   });
-  if (res.status === 403 || res.status === 429) throw new Error('GitHub is busy. Try again in a minute.');
+  if (res.status === 403 || res.status === 429) throw new Error('GitHub is busy. Try again later.');
   if (!res.ok) throw new Error("Couldn't reach GitHub.");
   const list = await res.json();
-  const rel = Array.isArray(list) ? list.find(r => r && !r.draft) : null;
-  if (!rel) return null;
-  // Only ever link files that live in this repo's releases.
-  const assets = (rel.assets || []).filter(a => typeof a.browser_download_url === 'string' && a.browser_download_url.startsWith(ASSET_PREFIX));
-  return { ...rel, assets };
+  return clean(Array.isArray(list) ? list.find(r => r && !r.draft) : null);
+}
+
+// Newest published build, pre-releases included (Prism is early). null = none yet. The backend
+// keeps GitHub's answer for everyone; GitHub itself only when the backend doesn't answer in time.
+async function latestRelease(signal) {
+  let timer;
+  try {
+    const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('slow')), 12_000); });
+    const { release } = await Promise.race([get('/site/prism/release', { signal, maxAge: 0 }), late]);
+    return clean(release);
+  } catch (err) {
+    if (signal && signal.aborted) throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+  return fromGithub(signal);
 }
 
 function size(bytes) {

@@ -1,5 +1,5 @@
 {
- "version": "0.39.1",
+ "version": "0.40.0",
  "themes": [
   {
    "name": "Frost",
@@ -258,7 +258,7 @@
        "type": "choice",
        "label": "Theme",
        "description": "The menu's colours",
-       "default": "Frost",
+       "default": "Classic",
        "options": [
         "Frost",
         "Classic",
@@ -473,6 +473,7 @@
         "Finals",
         "Wins"
        ],
+       "needs": "tab.show",
        "options": [
         "Stars",
         "FKDR",
@@ -587,7 +588,7 @@
          "heading": "Wins",
          "group": "Bed Wars",
          "samples": [
-          "§47,944",
+          "§4§l7,944",
           "§2970",
           "§f176"
          ]
@@ -769,6 +770,7 @@
        "label": "Sort teams by",
        "description": "Stronger players first in each team",
        "default": "Index",
+       "needs": "tab.show",
        "options": [
         "None",
         "Stars",
@@ -826,6 +828,7 @@
         "Stars",
         "FKDR"
        ],
+       "needs": "nametags.show",
        "options": [
         "Stars",
         "FKDR",
@@ -943,7 +946,7 @@
          "heading": "WLR",
          "group": "Duels",
          "samples": [
-          "§47.74",
+          "§4§l7.74",
           "§22.89",
           "§f1.40"
          ]
@@ -970,7 +973,7 @@
          "heading": "KDR",
          "group": "Duels",
          "samples": [
-          "§47.76",
+          "§4§l7.76",
           "§22.94",
           "§a1.57"
          ]
@@ -1178,7 +1181,7 @@
          "heading": "WLR",
          "group": "SkyWars",
          "samples": [
-          "§40.58",
+          "§4§l0.58",
           "§e0.16",
           "§a0.05"
          ]
@@ -1434,7 +1437,8 @@
        "type": "toggle",
        "label": "Number denicker",
        "description": "Names nicks from the numbers in kill and bed lines",
-       "default": true
+       "default": true,
+       "needsSource": "aurora"
       },
       {
        "key": "sources.range",
@@ -1442,6 +1446,7 @@
        "label": "Number range",
        "description": "How far off a number may be",
        "default": "200",
+       "needs": "sources.numbers",
        "options": [
         "100",
         "200",
@@ -1467,14 +1472,16 @@
        "type": "toggle",
        "label": "Denicker API",
        "description": "Looks nicks up in the Denicker database",
-       "default": true
+       "default": true,
+       "needsSource": "denicker"
       },
       {
        "key": "sources.submit",
        "type": "toggle",
        "label": "Submit to Denicker",
        "description": "Sends nicks named from skins and numbers, if your key can add nicks",
-       "default": false
+       "default": false,
+       "needs": "sources.denicker"
       }
      ]
     },
@@ -1585,7 +1592,7 @@
        "key": "general.score",
        "type": "toggle",
        "label": "Sniper score",
-       "description": "Tints risky players' rows in tab: light red from 50, dark from 150",
+       "description": "Tints risky players' rows in tab: orange from 50, dark orange from 150",
        "default": true
       },
       {
@@ -1769,7 +1776,8 @@
        "type": "toggle",
        "label": "Parties",
        "description": "Dodges when a party joins",
-       "default": false
+       "default": false,
+       "needs": "dodge.on"
       },
       {
        "key": "dodge.partysize",
@@ -1777,6 +1785,7 @@
        "label": "Party size",
        "description": "How big a party it dodges",
        "default": "3+",
+       "needs": "dodge.parties",
        "options": [
         "2+",
         "3+",
@@ -1793,7 +1802,8 @@
        "type": "toggle",
        "label": "Nicks",
        "description": "Dodges when nicks are in the lobby",
-       "default": false
+       "default": false,
+       "needs": "dodge.on"
       },
       {
        "key": "dodge.nickcount",
@@ -1801,6 +1811,7 @@
        "label": "Nick count",
        "description": "How many nicks it dodges",
        "default": "1+",
+       "needs": "dodge.nicks",
        "options": [
         "1+",
         "2+",
@@ -1817,9 +1828,10 @@
       {
        "key": "dodge.open",
        "type": "toggle",
-       "label": "Lobby had players",
+       "label": "Lobby already had players",
        "description": "Dodges when players were in the lobby before you",
-       "default": false
+       "default": false,
+       "needs": "dodge.on"
       },
       {
        "key": "dodge.opencount",
@@ -1827,6 +1839,7 @@
        "label": "Players there",
        "description": "How many players it dodges",
        "default": "2+",
+       "needs": "dodge.open",
        "options": [
         "1+",
         "2+",
@@ -1843,9 +1856,10 @@
       {
        "key": "dodge.split",
        "type": "toggle",
-       "label": "Party left behind",
+       "label": "Party didn't all get in",
        "description": "Dodges when your party doesn't all make it in",
-       "default": false
+       "default": false,
+       "needs": "dodge.on"
       },
       {
        "key": "dodge.command",
@@ -1853,6 +1867,7 @@
        "label": "Dodge with",
        "description": "The command used to dodge",
        "default": "/l",
+       "needs": "dodge.on",
        "options": [
         "/l",
         "/limbo"
@@ -1877,14 +1892,16 @@
        "type": "toggle",
        "label": "Dodge notices",
        "description": "Says why you dodged in party chat",
-       "default": false
+       "default": false,
+       "needs": "dodge.on"
       },
       {
        "key": "partychat.count",
        "type": "toggle",
        "label": "Dodge count",
        "description": "Says how many dodges it took once a game starts",
-       "default": false
+       "default": false,
+       "needs": "dodge.on"
       }
      ]
     }
@@ -2280,7 +2297,7 @@
        "key": "chat.tabs",
        "type": "toggle",
        "label": "Chat tabs",
-       "description": "Tabs over the chat box: All, Party and Guild",
+       "description": "Tabs on the line you type in: All, Party and Guild",
        "default": true
       },
       {

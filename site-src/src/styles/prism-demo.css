@@ -98,6 +98,10 @@
 .pd-d { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: calc(0.5 * var(--u)); font-size: var(--small); color: var(--pd-muted); }
 .pd-ctl { flex: none; display: flex; align-items: center; }
 .pd-row.below { padding-bottom: calc(4 * var(--u)); }
+/* a setting whose switch is off: faint and not clickable, like in the game */
+.pd-row.off, .pd-tile.off { opacity: .4; }
+.pd-row.off:hover { background: none; }
+.pd-row.off .pd-ctl, .pd-tile.off { pointer-events: none; }
 .pd-small { font-size: var(--small); }
 .pd-muted { color: var(--pd-muted); }
 .pd-faint { color: var(--pd-faint); }

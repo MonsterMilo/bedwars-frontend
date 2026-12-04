@@ -5,7 +5,6 @@ import '../styles/shell.css';
 import '../styles/common.css';
 import '../styles/download.css';
 import '../styles/prism-demo.css';
-import { useState, useEffect, useMemo, useRef } from 'preact/hooks';
 import { mount } from '../lib/mount.js';
 import { Shell, Logo } from '../ui/Shell.jsx';
 import { Icon } from '../ui/icons.jsx';
@@ -135,91 +134,6 @@ const STEPS = [
   ['Press Right Ctrl', 'Opens the menu. Add your Hypixel key in Sources and keys.']
 ];
 
-// [file, big width, small width, height at big width, title, line]: real screenshots, menus cut out
-// along the window's edge.
-const SHOTS = [
-  ['menu-stats', 1536, 960, 907, 'The menu', 'Every setting in one place. Press Right Ctrl in game.'],
-  ['tab', 930, 640, 520, 'Stats in the tab list', 'Level, FKDR, WLR, finals and wins for everyone in your game.'],
-  ['menu-anticheat', 1536, 960, 907, 'Anticheat', 'Pick the checks that run and where each alert shows.'],
-  ['chat', 1000, 640, 440, 'Chat tabs', 'All, Party and Guild tabs, plus search, under the chat box.'],
-  ['menu-helpers', 1536, 960, 907, 'Helpers, in Midnight', 'Timers and status lines for your game. Six themes to pick from.'],
-  ['menu-visuals', 1536, 960, 907, 'Visuals', 'Chat cleanup, faces, hotbar and hitboxes.']
-];
-const SLIDE_MS = 6500;
-
-const calm = () => document.documentElement.dataset.motion === 'reduce'
-  || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-// A crossfading slideshow. Pauses on hover, focus, a hidden tab, or reduced motion.
-function Shots() {
-  const [at, setAt] = useState(0);
-  const [held, setHeld] = useState(false);
-  const [seen, setSeen] = useState(() => new Set([0, 1]));
-  const still = useMemo(calm, []);
-  const swipe = useRef(null);
-  const n = SHOTS.length;
-  const go = i => {
-    const next = (i + n) % n;
-    setAt(next);
-    setSeen(s => (s.has(next) && s.has((next + 1) % n)) ? s : new Set([...s, next, (next + 1) % n]));
-  };
-  const playing = !still && !held;
-
-  useEffect(() => {
-    if (!playing) return undefined;
-    const t = setTimeout(() => { if (!document.hidden) go(at + 1); }, SLIDE_MS);
-    return () => clearTimeout(t);
-  }, [at, playing]);
-
-  const key = e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
-  };
-  const down = e => { swipe.current = { x: e.clientX, y: e.clientY }; };
-  const up = e => {
-    const s = swipe.current; swipe.current = null;
-    if (!s) return;
-    const dx = e.clientX - s.x, dy = e.clientY - s.y;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
-  };
-  const [, , , , title, line] = SHOTS[at];
-
-  return (
-    <section class="panel pad dl-reel" aria-roledescription="carousel" aria-label="Screenshots"
-      onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}
-      onFocusIn={() => setHeld(true)} onFocusOut={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false); }}
-      onKeyDown={key}>
-      <div class={`dl-stage${still ? ' still' : ''}`} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { swipe.current = null; }}>
-        {SHOTS.map(([f, big, small, h, t], i) => (
-          <figure key={f} class={`dl-slide${i === at ? ' on' : ''}`} aria-hidden={i === at ? 'false' : 'true'}
-            role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${t}`}>
-            {seen.has(i) && (
-              <img src={`img/prism/${f}-${big}.webp`} srcset={`img/prism/${f}-${small}.webp ${small}w, img/prism/${f}-${big}.webp ${big}w`}
-                sizes="(max-width: 940px) 100vw, 860px" alt={t} width={big} height={h} decoding="async" draggable={false} />
-            )}
-          </figure>
-        ))}
-        <button type="button" class="dl-nav prev" onClick={() => go(at - 1)} aria-label="Previous shot"><Icon name="chevron" /></button>
-        <button type="button" class="dl-nav next" onClick={() => go(at + 1)} aria-label="Next shot"><Icon name="chevron" /></button>
-      </div>
-      <div class="dl-cap">
-        <div class="grow" aria-live={playing ? 'off' : 'polite'}>
-          <h2>{title}</h2>
-          <p class="faint">{line}</p>
-        </div>
-        <span class="dl-count faint small" aria-hidden="true">{at + 1} / {n}</span>
-      </div>
-      <div class="dl-dots" role="tablist" aria-label="Pick a shot">
-        {SHOTS.map(([f, , , , t], i) => (
-          <button key={f} type="button" role="tab" aria-selected={i === at} aria-label={t}
-            class={`dl-dot${i === at ? ' on' : ''}${i === at && playing ? ' run' : ''}`} onClick={() => go(i)}
-            style={{ '--slide': `${SLIDE_MS}ms` }}><i /></button>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Download() {
   const { data, error, loading, reload } = useAsync(signal => latestRelease(signal), []);
   return (
@@ -253,7 +167,6 @@ function Download() {
               <PrismDemo />
             </section>
 
-            <Shots />
 
             <PluginsBlock />
 

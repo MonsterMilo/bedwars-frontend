@@ -14,7 +14,8 @@ import { Icon } from '../ui/icons.jsx';
 import { Tabs, Loading, ErrorBox, Empty, HeadEmblem } from '../ui/common.jsx';
 import { ItemIcon } from '../ui/items.jsx';
 import { Select } from '../ui/controls.jsx';
-import { get, post, enc } from '../lib/api.js';
+import { Dialog } from '../ui/Dialog.jsx';
+import { get, post, patch, del, enc } from '../lib/api.js';
 import { useAsync, useParam } from '../lib/useAsync.js';
 import { date, ago } from '../lib/format.js';
 import { useSignal } from '../lib/signal.js';
@@ -36,6 +37,12 @@ function PluginCard({ p, children }) {
         <span class="chip">{p.category}</span>
       </div>
       <p class="plug-desc">{p.description}</p>
+      {p.changes && (
+        <div class="plug-new">
+          <p class="plug-new-head">What's new in {p.version || p.tag}</p>
+          <p class="plug-new-text">{p.changes}</p>
+        </div>
+      )}
       {p.prism && <p class="faint small">Needs Prism {p.prism} or newer</p>}
       {children}
       <a class="btn small plug-link" href={p.url} target="_blank" rel="noopener noreferrer"><Icon name="external" />Release on GitHub</a>
@@ -130,53 +137,212 @@ function Submit() {
   );
 }
 
+// Review: every submission by status. Listed ones can be hidden (off the site and the app, back on
+// with one click), anything can be edited or deleted for good.
+const STATUS = {
+  pending: { label: 'Pending', chip: 'warn' },
+  approved: { label: 'Listed', chip: 'good' },
+  hidden: { label: 'Hidden', chip: '' },
+  rejected: { label: 'Rejected', chip: 'bad' }
+};
+const VIEWS = [['pending', 'Pending'], ['approved', 'Listed'], ['hidden', 'Hidden'], ['rejected', 'Rejected'], ['all', 'All']];
+
+// "1.10.0" > "1.9.2"
+function compareVersions(a, b) {
+  const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d;
+  }
+  return 0;
+}
+
+// plugin id -> the listed submission the site and app serve (the newest version), like the backend picks it
+function liveVersions(all) {
+  const best = new Map();
+  for (const s of all) {
+    if (s.status !== 'approved' || !s.pluginId) continue;
+    const cur = best.get(s.pluginId);
+    const c = cur ? compareVersions(s.version, cur.version) : 1;
+    if (c > 0 || (c === 0 && Date.parse(s.approvedAt) > Date.parse(cur.approvedAt))) best.set(s.pluginId, s);
+  }
+  return best;
+}
+
+function EditDialog({ s, onClose, onSaved }) {
+  const [f, setF] = useState(() => ({ name: s.name, author: s.author, category: s.category, description: s.description, changes: s.changes || '' }));
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const set = k => e => setF(x => ({ ...x, [k]: e && e.currentTarget ? e.currentTarget.value : e }));
+  async function save(e) {
+    e.preventDefault();
+    const changed = Object.fromEntries(Object.entries(f).filter(([k, v]) => v !== s[k]));
+    if (!Object.keys(changed).length) { onClose(); return; }
+    setBusy(true); setErr('');
+    try { await patch(`/site/plugins/${enc(s.id)}`, changed); onSaved('Saved'); } catch (x) { setErr(x.message); } finally { setBusy(false); }
+  }
+  return (
+    <Dialog open onClose={onClose} title={`Edit ${s.name}`} class="plug-dialog">
+      <form class="plug-fields" onSubmit={save} noValidate>
+        <label class="field"><span>Name</span><input class="input" value={f.name} onInput={set('name')} maxLength={40} /></label>
+        <label class="field"><span>Author</span><input class="input" value={f.author} onInput={set('author')} maxLength={32} /></label>
+        <div class="field wide"><span>Category</span><Select label="Category" value={f.category} onChange={set('category')} options={CATEGORIES.map(c => [c, c])} /></div>
+        <label class="field wide"><span>What it does</span><textarea class="input" rows={4} value={f.description} onInput={set('description')} maxLength={300} /><small class="faint">{f.description.length}/300</small></label>
+        <label class="field wide"><span>What's new <em class="faint">(optional)</em></span><textarea class="input" rows={4} value={f.changes} onInput={set('changes')} maxLength={500} placeholder="- Fixed …" /><small class="faint">{f.changes.length}/500</small></label>
+        {err && <p class="bad-text small wide" role="alert">{err}</p>}
+        <div class="dialog-actions wide">
+          <button type="button" class="btn" onClick={onClose}>Cancel</button>
+          <button type="submit" class="btn primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}
+
+// Update: shows the repo's newest release, with the description and "What's new" to edit before it's listed.
+function UpdateDialog({ s, onClose, onDone }) {
+  const { data, error, loading, reload } = useAsync(signal => get(`/site/plugins/${enc(s.id)}/update`, { signal, maxAge: 0 }), [s.id]);
+  const [desc, setDesc] = useState(s.description);
+  const [changes, setChanges] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const notes = changes != null ? changes : (data && data.notes) || '';
+  async function go(e) {
+    e.preventDefault();
+    setBusy(true); setErr('');
+    try {
+      const r = await post(`/site/plugins/${enc(s.id)}/update`, { tag: data.tag, description: desc, changes: notes });
+      onDone(`Updated to ${r.tag}`);
+    } catch (x) { setErr(x.message); setBusy(false); }
+  }
+  return (
+    <Dialog open onClose={onClose} title={`Update ${s.name}`} class="plug-dialog">
+      {loading && !data && <Loading lines={2} label="Checking GitHub" />}
+      {error && (
+        <>
+          <p class="faint">{error.message}</p>
+          <div class="dialog-actions"><button type="button" class="btn" onClick={reload}><Icon name="refresh" />Check again</button><button type="button" class="btn" onClick={onClose}>Close</button></div>
+        </>
+      )}
+      {data && (
+        <form class="plug-fields" onSubmit={go} noValidate>
+          <p class="small wide plug-upd-from"><span class="mono">{s.tag}</span><Icon name="chevron" /><a class="mono" href={data.url} target="_blank" rel="noopener noreferrer">{data.tag}</a><span class="faint">newest on GitHub</span></p>
+          <label class="field wide"><span>What it does</span><textarea class="input" rows={3} value={desc} onInput={e => setDesc(e.currentTarget.value)} maxLength={300} /><small class="faint">{desc.length}/300</small></label>
+          <label class="field wide"><span>What's new <em class="faint">(optional{data.notes ? ', filled from the release notes' : ''})</em></span><textarea class="input" rows={5} value={notes} onInput={e => setChanges(e.currentTarget.value)} maxLength={500} placeholder="- Fixed …" /><small class="faint">{notes.length}/500</small></label>
+          {err && <p class="bad-text small wide" role="alert">{err}</p>}
+          <div class="dialog-actions wide">
+            <button type="button" class="btn" onClick={onClose}>Cancel</button>
+            <button type="submit" class="btn primary" disabled={busy}><Icon name="refresh" />{busy ? 'Checking the jar…' : `Update to ${data.tag}`}</button>
+          </div>
+        </form>
+      )}
+    </Dialog>
+  );
+}
+
+function DeleteDialog({ s, onClose, onDone }) {
+  const [busy, setBusy] = useState(false);
+  async function go() {
+    setBusy(true);
+    try { await del(`/site/plugins/${enc(s.id)}`); onDone('Deleted'); } catch (x) { toast(x.message); setBusy(false); }
+  }
+  return (
+    <Dialog open onClose={onClose} title={`Delete ${s.name} ${s.version || s.tag}?`} class="plug-dialog small">
+      <p class="faint">It's removed for good{s.status === 'approved' ? ', from the site and the Prism app too' : ''}. Listing it again needs a new submission.{s.status === 'approved' ? ' To take it down for now, hide it instead.' : ''}</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" onClick={onClose}>Cancel</button>
+        <button type="button" class="btn danger" disabled={busy} onClick={go}><Icon name="trash" />{busy ? 'Deleting…' : 'Delete'}</button>
+      </div>
+    </Dialog>
+  );
+}
+
 function Review() {
   const key = useSignal(siteKey);
   const { data, error, loading, reload } = useAsync(signal => get('/site/plugins/review', { signal, maxAge: 0 }), [key]);
-  const [show, setShow] = useState('pending');
+  const [show, setShow] = useParam('show', 'pending');
+  const [cat, setCat] = useState('all');
+  const [q, setQ] = useState('');
   const [notes, setNotes] = useState({});
   const [busy, setBusy] = useState('');
+  const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
+  const [updating, setUpdating] = useState(null);
   const all = (data && data.submissions) || [];
-  const list = show === 'pending' ? all.filter(s => s.status === 'pending') : all;
+  const live = useMemo(() => liveVersions(all), [data]);
+  const view = VIEWS.some(v => v[0] === show) ? show : 'pending';
+  const list = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    return all.filter(x => (view === 'all' || x.status === view) && (cat === 'all' || x.category === cat)
+      && (!s || `${x.name} ${x.author} ${x.repo} ${x.pluginId || ''}`.toLowerCase().includes(s)));
+  }, [data, view, cat, q]);
+  const count = st => all.filter(x => x.status === st).length;
+
+  function done(msg) { setEditing(null); setDeleting(null); setUpdating(null); toast(msg); reload(); }
   async function act(s, action) {
     setBusy(s.id + action);
     try {
       await post(`/site/plugins/${enc(s.id)}/review`, { action, note: notes[s.id] || '' });
-      toast(action === 'approve' ? 'Approved' : 'Rejected');
-      reload();
+      done({ approve: 'Approved, now listed', reject: 'Rejected', hide: 'Hidden', show: 'Listed again' }[action]);
     } catch (x) { toast(x.message); } finally { setBusy(''); }
   }
+  const btn = (s, action, icon, text, cls = '') => (
+    <button type="button" class={`btn small ${cls}`} disabled={!!busy} onClick={() => act(s, action)}><Icon name={icon} />{busy === s.id + action ? '…' : text}</button>
+  );
+
   if (loading && !data) return <div class="panel pad"><Loading lines={4} label="Loading submissions" /></div>;
   if (error) return <ErrorBox error={error} onRetry={reload} what="submissions" />;
-  const pending = all.filter(s => s.status === 'pending').length;
   return (
     <>
       <div class="plug-tools">
-        <Tabs label="Show" value={show} onChange={setShow} options={[['pending', `Pending (${pending})`], ['all', 'All']]} />
+        <Tabs label="Show" value={view} onChange={setShow} options={VIEWS.map(([v, l]) => [v, v === 'all' ? `${l} (${all.length})` : `${l} (${count(v)})`])} />
+        <Select label="Category" class="plug-cat" small value={cat} onChange={setCat} options={[['all', 'All categories'], ...CATEGORIES.map(c => [c, c])]} />
+        <input class="input plug-search" type="search" placeholder="Find" value={q} onInput={e => setQ(e.currentTarget.value)} aria-label="Find a submission" />
       </div>
-      {!list.length && <div class="panel pad"><Empty icon="check">{show === 'pending' ? 'Nothing to review.' : 'No submissions yet.'}</Empty></div>}
+      {!list.length && (
+        <div class="panel pad"><Empty icon="check">{q || cat !== 'all' ? 'Nothing matches.' : { pending: 'Nothing to review.', approved: 'Nothing listed.', hidden: 'Nothing hidden.', rejected: 'Nothing rejected.', all: 'No submissions yet.' }[view]}</Empty></div>
+      )}
       <div class="plug-grid">
-        {list.map(s => (
-          <PluginCard key={s.id} p={s}>
-            <p class="faint small">Sent {ago(Date.parse(s.submittedAt))}{s.contact ? ` · ${s.contact}` : ''}</p>
-            {s.jar && <p class="faint small mono" title={s.jar.sha256}>{s.pluginId} {s.version} · {s.jar.name} · {Math.max(1, Math.round(s.jar.size / 1024))} KB</p>}
-            {s.jarError && <p class="bad-text small">{s.jarError}</p>}
-            {s.status === 'pending' ? (
-              <div class="plug-review">
-                <input class="input" placeholder="Note (optional)" value={notes[s.id] || ''} onInput={e => { const v = e.currentTarget.value; setNotes(n => ({ ...n, [s.id]: v })); }} maxLength={300} aria-label={`Note for ${s.name}`} />
-                <div class="row">
-                  <button type="button" class="btn small primary" disabled={!!busy} onClick={() => act(s, 'approve')}><Icon name="check" />Approve</button>
-                  <button type="button" class="btn small" disabled={!!busy} onClick={() => act(s, 'reject')}><Icon name="close" />Reject</button>
-                </div>
-              </div>
-            ) : (
-              <p class="small"><span class={`chip ${s.status === 'approved' ? 'good' : 'bad'}`}>{s.status === 'approved' ? 'Approved' : 'Rejected'}</span> <span class="faint">{date(s.reviewedAt)}{s.note ? ` · ${s.note}` : ''}</span>
-                {s.status === 'approved' && <button type="button" class="linkish small plug-undo" disabled={!!busy} onClick={() => act(s, 'reject')}>Unlist</button>}
+        {list.map(s => {
+          const st = STATUS[s.status] || { label: s.status, chip: '' };
+          const top = s.pluginId && live.get(s.pluginId);
+          const replaced = s.status === 'approved' && top && top.id !== s.id;
+          return (
+            <PluginCard key={s.id} p={s}>
+              <p class="faint small">Sent {ago(Date.parse(s.submittedAt))}{s.contact ? ` · ${s.contact}` : ''}</p>
+              {s.jar && <p class="faint small mono" title={s.jar.sha256}>{s.pluginId} {s.version} · {s.jar.name} · {Math.max(1, Math.round(s.jar.size / 1024))} KB</p>}
+              {s.jarError && <p class="bad-text small">{s.jarError}</p>}
+              <p class="small plug-status">
+                <span class={`chip ${st.chip}`}>{st.label}</span>
+                {s.status === 'approved' && !replaced && <span class="chip accent">Live</span>}
+                <span class="faint">
+                  {replaced ? `Replaced by ${top.version}` : s.status === 'hidden' && s.hiddenAt ? `Hidden ${ago(Date.parse(s.hiddenAt))}` : s.reviewedAt && s.status !== 'pending' ? date(s.reviewedAt) : ''}
+                  {s.note ? ` · ${s.note}` : ''}
+                </span>
               </p>
-            )}
-          </PluginCard>
-        ))}
+              {s.status === 'pending' && (
+                <input class="input" placeholder="Note (optional)" value={notes[s.id] || ''} onInput={e => { const v = e.currentTarget.value; setNotes(n => ({ ...n, [s.id]: v })); }} maxLength={300} aria-label={`Note for ${s.name}`} />
+              )}
+              <div class="row plug-actions">
+                {s.status === 'pending' && <>{btn(s, 'approve', 'check', 'Approve', 'primary')}{btn(s, 'reject', 'close', 'Reject')}</>}
+                {s.status === 'approved' && !replaced && (
+                  <button type="button" class="btn small primary" disabled={!!busy} onClick={() => setUpdating(s)} title="List the repo's newest GitHub release">
+                    <Icon name="refresh" />Update
+                  </button>
+                )}
+                {s.status === 'approved' && btn(s, 'hide', 'eye-off', 'Hide')}
+                {s.status === 'hidden' && btn(s, 'show', 'eye', 'List again', 'primary')}
+                {s.status === 'rejected' && btn(s, 'approve', 'check', 'Approve')}
+                <button type="button" class="btn small ghost" disabled={!!busy} onClick={() => setEditing(s)}><Icon name="edit" />Edit</button>
+                {s.status !== 'pending' && <button type="button" class="btn small ghost plug-del" disabled={!!busy} onClick={() => setDeleting(s)} aria-label={`Delete ${s.name}`}><Icon name="trash" />Delete</button>}
+              </div>
+            </PluginCard>
+          );
+        })}
       </div>
+      {editing && <EditDialog s={editing} onClose={() => setEditing(null)} onSaved={done} />}
+      {updating && <UpdateDialog s={updating} onClose={() => setUpdating(null)} onDone={done} />}
+      {deleting && <DeleteDialog s={deleting} onClose={() => setDeleting(null)} onDone={done} />}
     </>
   );
 }

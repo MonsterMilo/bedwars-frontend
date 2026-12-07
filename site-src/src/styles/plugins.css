@@ -23,6 +23,22 @@
 .plug-fields em { font-style: normal; font-weight: 400; }
 .plug-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .plug-review { display: grid; gap: 8px; }
-.plug-undo { margin-left: 8px; }
+.plug-cat { min-width: 160px; }
+.plug-new { padding: 10px 12px; border-radius: var(--r-s); background: var(--panel-2); border: 1px solid var(--line); }
+.plug-new-head { margin: 0 0 4px; font-size: 0.78rem; font-weight: 700; color: var(--accent-2); }
+.plug-new-text { margin: 0; white-space: pre-line; font-size: 0.86rem; color: var(--dim); overflow-wrap: anywhere; }
+.plug-upd-from { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.plug-upd-from svg { width: 14px; height: 14px; color: var(--faint, var(--dim)); }
+.plug-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.plug-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.plug-actions .btn svg { width: 15px; height: 15px; }
+.plug-del { margin-left: auto; color: var(--bad); }
+.plug-del:hover { border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+.btn.danger { border-color: transparent; background: var(--bad); color: #fff; }
+.btn.danger:hover { filter: brightness(1.08); }
+.dialog.plug-dialog { width: min(94vw, 560px); }
+.dialog.plug-dialog.small { width: min(94vw, 420px); }
+.plug-dialog .plug-fields { margin-top: 4px; }
+.plug-dialog .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 .linkish { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .plug-fields { grid-template-columns: 1fr; } .plug-search { max-width: none; margin-left: 0; } }

@@ -276,13 +276,18 @@ function Review() {
     return all.filter(x => (view === 'all' || x.status === view) && (cat === 'all' || x.category === cat)
       && (!s || `${x.name} ${x.author} ${x.repo} ${x.pluginId || ''}`.toLowerCase().includes(s)));
   }, [data, view, cat, q]);
-  const count = st => all.filter(x => x.status === st).length;
+  // Listed and All show one card per plugin, so they count plugins, not versions
+  const pluginKey = s => s.pluginId || s.repo.toLowerCase();
+  const count = v => {
+    const of = v === 'all' ? all : all.filter(x => x.status === v);
+    return v === 'approved' || v === 'all' ? new Set(of.map(pluginKey)).size : of.length;
+  };
   // Listed and All: one card per plugin (its live version, else its newest), older versions folded inside it
   const groups = useMemo(() => {
     if (view !== 'approved' && view !== 'all') return list.map(s => ({ main: s, older: [] }));
     const by = new Map();
     for (const s of list) {
-      const k = s.pluginId || s.repo.toLowerCase();
+      const k = pluginKey(s);
       if (!by.has(k)) by.set(k, []);
       by.get(k).push(s);
     }
@@ -311,7 +316,7 @@ function Review() {
   return (
     <>
       <div class="plug-tools">
-        <Tabs label="Show" value={view} onChange={setShow} options={VIEWS.map(([v, l]) => [v, v === 'all' ? `${l} (${all.length})` : `${l} (${count(v)})`])} />
+        <Tabs label="Show" value={view} onChange={setShow} options={VIEWS.map(([v, l]) => [v, `${l} (${count(v)})`])} />
         <Select label="Category" class="plug-cat" small value={cat} onChange={setCat} options={[['all', 'All categories'], ...CATEGORIES.map(c => [c, c])]} />
         <input class="input plug-search" type="search" placeholder="Find" value={q} onInput={e => setQ(e.currentTarget.value)} aria-label="Find a submission" />
       </div>

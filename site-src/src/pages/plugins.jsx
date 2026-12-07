@@ -277,6 +277,22 @@ function Review() {
       && (!s || `${x.name} ${x.author} ${x.repo} ${x.pluginId || ''}`.toLowerCase().includes(s)));
   }, [data, view, cat, q]);
   const count = st => all.filter(x => x.status === st).length;
+  // Listed and All: one card per plugin (its live version, else its newest), older versions folded inside it
+  const groups = useMemo(() => {
+    if (view !== 'approved' && view !== 'all') return list.map(s => ({ main: s, older: [] }));
+    const by = new Map();
+    for (const s of list) {
+      const k = s.pluginId || s.repo.toLowerCase();
+      if (!by.has(k)) by.set(k, []);
+      by.get(k).push(s);
+    }
+    return [...by.values()].map(arr => {
+      const top = arr[0].pluginId && live.get(arr[0].pluginId);
+      const main = (top && arr.find(x => x.id === top.id)) || arr.slice().sort((a, b) => Date.parse(b.submittedAt) - Date.parse(a.submittedAt))[0];
+      const older = arr.filter(x => x !== main).sort((a, b) => compareVersions(b.version || 0, a.version || 0) || Date.parse(b.submittedAt) - Date.parse(a.submittedAt));
+      return { main, older };
+    });
+  }, [list, live, view]);
 
   function done(msg) { setEditing(null); setDeleting(null); setUpdating(null); toast(msg); reload(); }
   async function act(s, action) {
@@ -303,7 +319,7 @@ function Review() {
         <div class="panel pad"><Empty icon="check">{q || cat !== 'all' ? 'Nothing matches.' : { pending: 'Nothing to review.', approved: 'Nothing listed.', hidden: 'Nothing hidden.', rejected: 'Nothing rejected.', all: 'No submissions yet.' }[view]}</Empty></div>
       )}
       <div class="plug-grid">
-        {list.map(s => {
+        {groups.map(({ main: s, older }) => {
           const st = STATUS[s.status] || { label: s.status, chip: '' };
           const top = s.pluginId && live.get(s.pluginId);
           const replaced = s.status === 'approved' && top && top.id !== s.id;
@@ -313,8 +329,7 @@ function Review() {
               {s.jar && <p class="faint small mono" title={s.jar.sha256}>{s.pluginId} {s.version} · {s.jar.name} · {Math.max(1, Math.round(s.jar.size / 1024))} KB</p>}
               {s.jarError && <p class="bad-text small">{s.jarError}</p>}
               <p class="small plug-status">
-                <span class={`chip ${st.chip}`}>{st.label}</span>
-                {s.status === 'approved' && !replaced && <span class="chip accent">Live</span>}
+                {s.status === 'approved' && !replaced ? <span class="chip good">Live</span> : <span class={`chip ${st.chip}`}>{st.label}</span>}
                 <span class="faint">
                   {replaced ? `Replaced by ${top.version}` : s.status === 'hidden' && s.hiddenAt ? `Hidden ${ago(Date.parse(s.hiddenAt))}` : s.reviewedAt && s.status !== 'pending' ? date(s.reviewedAt) : ''}
                   {s.note ? ` · ${s.note}` : ''}
@@ -334,8 +349,29 @@ function Review() {
                 {s.status === 'hidden' && btn(s, 'show', 'eye', 'List again', 'primary')}
                 {s.status === 'rejected' && btn(s, 'approve', 'check', 'Approve')}
                 <button type="button" class="btn small ghost" disabled={!!busy} onClick={() => setEditing(s)}><Icon name="edit" />Edit</button>
-                {s.status !== 'pending' && <button type="button" class="btn small ghost plug-del" disabled={!!busy} onClick={() => setDeleting(s)} aria-label={`Delete ${s.name}`}><Icon name="trash" />Delete</button>}
+                {s.status !== 'pending' && <button type="button" class="btn small ghost icon plug-del" disabled={!!busy} onClick={() => setDeleting(s)} aria-label={`Delete ${s.name} ${s.version || s.tag}`} title="Delete"><Icon name="trash" /></button>}
               </div>
+              {older.length > 0 && (
+                <details class="plug-older">
+                  <summary class="small">Older versions ({older.length})</summary>
+                  <ul>
+                    {older.map(o => {
+                      const ost = STATUS[o.status] || { label: o.status, chip: '' };
+                      return (
+                        <li key={o.id} class="small">
+                          <span class="mono">{o.version || o.tag}</span>
+                          <span class={`chip ${ost.chip}`}>{o.status === 'approved' ? 'Replaced' : ost.label}</span>
+                          <span class="faint grow">{ago(Date.parse(o.submittedAt))}</span>
+                          {o.status === 'pending' && btn(o, 'approve', 'check', 'Approve')}
+                          {o.status === 'hidden' && btn(o, 'show', 'eye', 'List again')}
+                          <a class="btn small ghost icon" href={o.url} target="_blank" rel="noopener noreferrer" title="Release on GitHub" aria-label={`${o.version || o.tag} on GitHub`}><Icon name="external" /></a>
+                          <button type="button" class="btn small ghost icon plug-del" disabled={!!busy} onClick={() => setDeleting(o)} title="Delete" aria-label={`Delete ${o.name} ${o.version || o.tag}`}><Icon name="trash" /></button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+              )}
             </PluginCard>
           );
         })}

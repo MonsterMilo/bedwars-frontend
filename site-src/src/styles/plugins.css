@@ -33,6 +33,14 @@
 .plug-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .plug-actions .btn svg { width: 15px; height: 15px; }
 .plug-del { margin-left: auto; color: var(--bad); }
+.btn.small.icon { padding: 0; width: 32px; justify-content: center; }
+.plug-older { border-top: 1px solid var(--line); padding-top: 8px; }
+.plug-older summary { cursor: pointer; color: var(--dim); font-weight: 600; }
+.plug-older summary:hover { color: var(--text); }
+.plug-older ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.plug-older li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.plug-older li .grow { flex: 1; }
+.plug-older li .plug-del { margin-left: 0; }
 .plug-del:hover { border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
 .btn.danger { border-color: transparent; background: var(--bad); color: #fff; }
 .btn.danger:hover { filter: brightness(1.08); }

@@ -19,7 +19,7 @@
 .kp-perm .cswitch { flex: 1; min-width: 0; }
 .kp-days { display: flex; align-items: center; gap: 8px; flex-basis: 100%; justify-content: flex-end; }
 .kp-days::before { content: 'last'; color: var(--dim); font-size: .82rem; margin-right: auto; }
-.kp-days .cnum { width: 6.5rem; }
+.kp-days .cnum { width: 8.75rem; flex: none; }
 .kp-expiry { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .kp-expiry > :last-child:not(.seg) { flex: 0 1 20rem; }
 

@@ -1,9 +1,33 @@
-.keys-page .kp-new, .keys-page .kp-card { display: grid; gap: 12px; }
-.keys-page .kp-new { margin-bottom: 16px; }
+.keys-page .kp-new { display: grid; gap: 14px; margin-bottom: 22px; }
+.kp-title { margin: 0; font-size: 1.05rem; }
+.kp-list-title { margin: 6px 0 10px; }
 .kp-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.kp-row .grow { flex: 1; min-width: 0; }
+.kp-row .grow, .kp-sum .grow { flex: 1; min-width: 0; }
+.kp-lbl { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); min-width: 4.5rem; }
 .kp-name { width: 12rem; font-weight: 700; }
-.kp-perms { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 6px 16px; }
-.kp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+.kp-editor { display: grid; gap: 14px; }
+.kp-presets { justify-self: start; }
+.kp-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 12px; }
+.kp-group { border: 1px solid var(--line); border-radius: var(--r-m, 12px); padding: 10px 12px 6px; background: color-mix(in srgb, var(--panel-2) 60%, transparent); }
+.kp-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: .9rem; }
+.kp-group h3 .item-icon { width: 18px; height: 18px; }
+.kp-group h3 .faint { margin-left: auto; font-weight: 500; }
+.kp-perm { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.kp-perm:first-of-type { border-top: 0; }
+.kp-perm .cswitch { flex: 1; min-width: 0; }
+.kp-days { display: flex; align-items: center; gap: 8px; flex-basis: 100%; justify-content: flex-end; }
+.kp-days::before { content: 'last'; color: var(--dim); font-size: .82rem; margin-right: auto; }
+.kp-days .cnum { width: 6.5rem; }
+.kp-expiry { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kp-expiry > :last-child:not(.seg) { flex: 0 1 20rem; }
+
+.kp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.kp-card { padding: 10px 14px; }
+.kp-sum { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kp-sum .tile { width: 34px; height: 34px; border-radius: 10px; --hue: #ffc94a; }
+.kp-who { display: grid; }
+.kp-body { display: grid; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.kp-actions { justify-content: flex-end; }
 .keys-page code { word-break: break-all; }
 .keys-page .notice .grow { flex: 1; min-width: 0; }

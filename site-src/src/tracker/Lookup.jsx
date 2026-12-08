@@ -10,7 +10,7 @@ import { keyOwner } from '../lib/key.js';
 import { useSignal } from '../lib/signal.js';
 import { toast } from '../lib/toast.js';
 import { sweats, addSweat } from './store.js';
-import { statsFromPlayer, indexOf, canWrite, isViewerKey, today, personLabel, ROSTER_KEYS, TIERS, tierIndex, gaugeOf } from './model.js';
+import { statsFromPlayer, indexOf, canWrite, can, today, personLabel, ROSTER_KEYS, TIERS, tierIndex, gaugeOf } from './model.js';
 import { RosterPicker, FlagPicker, fixed, NoteAuthor } from './ui.jsx';
 import { TagList } from './Tags.jsx';
 import { play, scan } from '../lib/audio.js';
@@ -121,7 +121,7 @@ export function Lookup({ onOpen }) {
   const st = preview && preview.stats;
   const index = st ? indexOf(st) : 0;
   const times = useMemo(() => (preview ? list.filter(x => String(x.uuid || '').replace(/-/g, '') === preview.uuid.replace(/-/g, '')).length : 0), [preview, list]);
-  const writable = canWrite();
+  const writable = can('add');
 
   return (
     <div class="panel pad lit lookup">
@@ -172,7 +172,7 @@ export function Lookup({ onOpen }) {
                     </div>
                   )}
                 </div>
-              ) : <p class="faint small">{isViewerKey() ? 'View-only key.' : 'Checking your key…'}</p>}
+              ) : <p class="faint small">{canWrite() ? 'Your key can\'t add players.' : 'Checking your key…'}</p>}
             </div>
           )}
         </div>

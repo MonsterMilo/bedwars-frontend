@@ -21,7 +21,6 @@ import { PlayerModal } from '../tracker/PlayerModal.jsx';
 import { EditModal } from '../tracker/EditModal.jsx';
 import { Denick } from '../tracker/Denick.jsx';
 import { Activity } from '../tracker/Activity.jsx';
-import { Keys } from '../tracker/Keys.jsx';
 import { Status } from '../tracker/Status.jsx';
 import { useSignal } from '../lib/signal.js';
 import { keyOwner, keyInfo } from '../lib/key.js';
@@ -42,13 +41,12 @@ const oldHash = OLD_HASH[location.hash.slice(1)];
 if (oldHash) history.replaceState(null, '', `${location.pathname}${location.search}#${oldHash}`);
 setChatNames(Object.entries(ROSTER).filter(([k]) => k !== 'key').map(([, r]) => r.label));
 
-const SECTIONS = [['lookup', 'Player Lookup', 'search'], ['sweats', 'Defeated Players', 'trophy'], ['denick', 'Denicking', 'mask'], ['activity', 'Activity', 'history'], ['keys', 'Keys', 'unlock']];
+const SECTIONS = [['lookup', 'Player Lookup', 'search'], ['sweats', 'Defeated Players', 'trophy'], ['denick', 'Denicking', 'mask'], ['activity', 'Activity', 'history']];
 const SECTION_TEXT = {
   lookup: { kicker: 'Lookup', title: 'Player Lookup', sub: 'Look a player up and log the win.', icon: 'search' },
   sweats: { kicker: 'Defeated', title: 'Defeated Players', sub: 'Everyone we\'ve beaten.', icon: 'trophy' },
   denick: { kicker: 'Unmask', title: 'Denicking', sub: 'Who\'s behind a nick, or every nick a player used.', icon: 'mask' },
-  activity: { kicker: 'Log', title: 'Activity', sub: 'Every add, edit and removal.', icon: 'history' },
-  keys: { kicker: 'Access', title: 'Keys', sub: 'View-only keys for friends.', icon: 'unlock' }
+  activity: { kicker: 'Log', title: 'Activity', sub: 'Every add, edit and removal.', icon: 'history' }
 };
 
 // The section tabs: sticky under the header, the one you're reading lit.
@@ -85,8 +83,8 @@ function Tracker() {
   const [help, setHelp] = useState(false);
   const [hidden, setHidden] = useState(() => readJson(HIDDEN, []));
   const admin = useSignal(keyOwner) === 'admin';
-  const full = !!useSignal(keyInfo).admin;
-  const sections = SECTIONS.filter(([id]) => (id !== 'activity' || admin) && (id !== 'keys' || full));
+  const perms = useSignal(keyInfo).perms; // a site key's permissions, null = all
+  const sections = SECTIONS.filter(([id]) => (id !== 'activity' || admin) && (id !== 'denick' || !perms || perms.includes('denick')));
   const title = useRef(null);
   useEffect(() => bindTitle(title.current), []);
   useWhatsNew();
@@ -149,7 +147,7 @@ function Tracker() {
           {sections.map(([id], i) => {
             const meta = SECTION_TEXT[id];
             const off = hidden.includes(id);
-            const body = id === 'lookup' ? <Lookup onOpen={open} /> : id === 'sweats' ? <Sweats onOpen={open} onEdit={edit} /> : id === 'denick' ? <Denick /> : id === 'keys' ? <Keys /> : <Activity />;
+            const body = id === 'lookup' ? <Lookup onOpen={open} /> : id === 'sweats' ? <Sweats onOpen={open} onEdit={edit} /> : id === 'denick' ? <Denick /> : <Activity />;
             return (
               <section key={id} id={id} class={`tsec ${off ? 'off' : ''}`} aria-labelledby={`${id}-h`}>
                 <header class="tsec-head">

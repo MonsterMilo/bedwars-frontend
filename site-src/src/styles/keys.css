@@ -1,0 +1,9 @@
+.keys-page .kp-new, .keys-page .kp-card { display: grid; gap: 12px; }
+.keys-page .kp-new { margin-bottom: 16px; }
+.kp-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kp-row .grow { flex: 1; min-width: 0; }
+.kp-name { width: 12rem; font-weight: 700; }
+.kp-perms { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 6px 16px; }
+.kp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.keys-page code { word-break: break-all; }
+.keys-page .notice .grow { flex: 1; min-width: 0; }

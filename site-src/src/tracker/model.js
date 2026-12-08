@@ -60,21 +60,22 @@ export const noteMatches = (s, q) => !!q && notesOf(s).some(x => String(x.text).
 // What the current key may do (the backend checks the same rules).
 const fullAccess = () => !!keyInfo.value.admin;
 const within = (createdAt, days) => days == null || Date.now() - (createdAt ? new Date(createdAt).getTime() : 0) <= days * 86400000;
-// View-only keys (friends) see everything but change nothing.
-export const isViewerKey = () => !!keyInfo.value.viewer;
-export const canWrite = () => !!(siteKey.value && keyOwner.value && !isViewerKey());
+export const canWrite = () => !!(siteKey.value && keyOwner.value);
+// A site key (made on the admin Keys page) only has the permissions Milo
+// gave it; roster and admin keys have them all.
+export const can = perm => canWrite() && (!keyInfo.value.perms || keyInfo.value.perms.includes(perm));
 export function canRemove(s) {
-  if (!canWrite()) return false;
+  if (!can('remove')) return false;
   if (fullAccess()) return true;
   if (!s.addedBy || s.addedBy !== keyOwner.value) return false;
   return within(s.createdAt, keyInfo.value.deleteWindowDays);
 }
 export function canEdit(s) {
-  if (!canWrite()) return false;
+  if (!can('edit')) return false;
   return fullAccess() || within(s.createdAt, keyInfo.value.editWindowDays);
 }
 export function canChangeNote(note, action) {
-  if (!canWrite()) return false;
+  if (!can('notes')) return false;
   const days = action === 'edit' ? keyInfo.value.editWindowDays : keyInfo.value.deleteWindowDays;
   if (fullAccess() || days == null) return true;
   if (action === 'edit' && (note.author || '') !== keyOwner.value) return false;

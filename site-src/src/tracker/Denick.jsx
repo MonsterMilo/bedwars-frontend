@@ -98,7 +98,7 @@ export function Denick() {
   const [ask, setAsk] = useState(null); // nick to prefill, or '' when open
   const [reqs, setReqs] = useState({ requests: [], on: true });
   useSignal(keyInfo);
-  const canAsk = reqs.on && can('ask'); // site keys need "Ask Milo"
+  const canAsk = reqs.on && can('denick'); // site keys need "Denicking"
   const token = useRef(0);
 
   const loadReqs = () => myRequests().then(r => { setReqs(r); return r; }).catch(() => null);

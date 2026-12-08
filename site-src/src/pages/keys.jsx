@@ -22,7 +22,7 @@ import { toast } from '../lib/toast.js';
 const NAME = /^[A-Za-z0-9_]{2,16}$/;
 const DAY = 86400000;
 const home = () => location.replace('index.html');
-const GROUP_ICON = { see: 'ui:eye', lookups: 'ui:nametag', players: 'ui:book', make: 'block:jukebox' };
+const GROUP_ICON = { pages: 'ui:eye', actions: 'ui:book', apis: 'block:enchanting' };
 const EXPIRY = [['never', 'Never'], ['1', '1 day'], ['7', '1 week'], ['30', '1 month'], ['date', 'Date']];
 const label = p => p.label.replace(/\s*\(.*\)$/, ''); // the days are their own fields here
 
@@ -65,7 +65,7 @@ function Editor({ meta, st, set, disabled }) {
       <div class="kp-groups">
         {meta.groups.map(g => (
           <section key={g.id} class="kp-group">
-            <h3><ItemIcon id={GROUP_ICON[g.id] || 'ui:key'} />{g.label}<span class="faint small">{g.perms.filter(p => st.perms.includes(p)).length}/{g.perms.length}</span></h3>
+            <h3><ItemIcon id={GROUP_ICON[g.id] || 'ui:key'} />{g.label}{g.hint && <span class="kp-hint">{g.hint}</span>}<span class="faint small kp-count">{g.perms.filter(p => st.perms.includes(p)).length}/{g.perms.length}</span></h3>
             {g.perms.map(id => (
               <div key={id} class="kp-perm">
                 <Switch checked={st.perms.includes(id)} disabled={disabled} onChange={on => toggle(id, on)}>{label(byId[id])}</Switch>

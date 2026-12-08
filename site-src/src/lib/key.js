@@ -6,7 +6,8 @@ import { signal } from './signal.js';
 const STORAGE = 'bedwarsAdminKey';
 export const siteKey = signal(read(STORAGE, '') || '');
 export const keyOwner = signal(null); // roster id / 'admin' once checked, null otherwise
-// The rest of /whoami: { admin, viewer, editWindowDays, deleteWindowDays } once checked.
+// The rest of /whoami: { admin, perms, editWindowDays, deleteWindowDays }; perms is a
+// site key's permission list, null for a roster or admin key (everything) once checked.
 export const keyInfo = signal({});
 
 export function setKey(value) {

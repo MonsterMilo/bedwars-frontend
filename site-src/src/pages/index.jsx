@@ -178,6 +178,15 @@ function Home() {
                     </a>
                   </li>
                 ))}
+                {s.locked && owner === 'admin' && (
+                  <li>
+                    <a href="keys.html" class="sec-row card-link mini">
+                      <span class="tile"><ItemIcon id="ui:key" /></span>
+                      <span class="sec-text"><strong>Keys</strong></span>
+                      <Icon name="chevron" class="card-go" />
+                    </a>
+                  </li>
+                )}
               </ul>
             </section>
           ))}

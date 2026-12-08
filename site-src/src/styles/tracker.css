@@ -682,5 +682,3 @@ html[data-motion="reduce"] .pv-aura, html[data-motion="reduce"] .pv-rays, html[d
 .lk-signed { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--faint); }
 .add-form.steps .add-row { margin-top: 4px; }
 .add-form.steps .add-btn { flex: 1; min-height: 50px; justify-content: center; font-size: 1rem; font-weight: 700; border-radius: 14px; box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--accent) 80%, transparent); }
-.keys code { word-break: break-all; }
-.keys .notice .grow { flex: 1; min-width: 0; }

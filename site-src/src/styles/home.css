@@ -103,3 +103,7 @@ html.home-intro .sec-card.lit { animation: card-lit 650ms var(--ease) both; }
   from { opacity: 0; transform: translateY(-14px) scale(0.97); box-shadow: 0 0 0 1px var(--hue), 0 0 70px color-mix(in srgb, var(--hue) 60%, transparent); }
   35% { opacity: 1; box-shadow: 0 0 0 1px var(--hue), 0 0 50px color-mix(in srgb, var(--hue) 40%, transparent); }
 }
+/* Keys: admin key only, a small row under the private pages */
+.sec-row.mini { padding: 4px 10px; gap: 10px; }
+.sec-row.mini .tile { width: 26px; height: 26px; border-radius: 8px; }
+.sec-row.mini strong { font-size: .86em; }

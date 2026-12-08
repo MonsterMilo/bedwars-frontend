@@ -83,7 +83,7 @@ function Header({ g, members, stats }) {
         <span class="mono faint">{lvl + 1}</span>
       </div>
       <div class="stats stat-row gd-stats">
-        <Stat label="Members" icon="ui:helmet" value={num(members.length)} sub="of 125" />
+        <Stat label="Members" icon="ui:guild" value={num(members.length)} sub="of 125" />
         <Stat label="Avg star" icon="ui:star" value={avgStar === null ? '—' : <Star star={Math.round(avgStar)} />} sub={known.length < members.length ? `${known.length} with stats` : undefined} />
         <Stat label="Guild FKDR" icon="ui:sword" value={known.length ? ratio(fks, fds) : '—'} />
         <Stat label="Weekly GXP" icon="ui:xp" value={short(week)} />
@@ -190,11 +190,11 @@ function Guild() {
           <>
             <header class="page-head">
               <div class="grow">
-                <p class="eyebrow"><ItemIcon id="ui:helmet" />Guilds</p>
+                <p class="eyebrow"><ItemIcon id="ui:guild" />Guilds</p>
                 <h1>Find a guild</h1>
                 <p>Members ranked by stars, FKDR or guild XP.</p>
               </div>
-              <HeadEmblem id="ui:helmet" />
+              <HeadEmblem id="ui:guild" />
             </header>
             <div class="panel pad">
               <Search />

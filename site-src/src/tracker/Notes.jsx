@@ -5,7 +5,7 @@ import { Icon } from '../ui/icons.jsx';
 import { useSignal } from '../lib/signal.js';
 import { keyOwner } from '../lib/key.js';
 import { toast } from '../lib/toast.js';
-import { notesOf, canWrite, canChangeNote, personColor } from './model.js';
+import { notesOf, can, canChangeNote, personColor } from './model.js';
 import { addNote, editNote, deleteNote } from './store.js';
 import { NoteAuthor } from './ui.jsx';
 
@@ -59,7 +59,7 @@ export function Notes({ entries }) {
       <div class="notes-head">
         <h3 id="notes-h"><Icon name="list" />Notes {all.length > 0 && <span class="count-badge">{all.length}</span>}</h3>
         <span class="grow" />
-        {target && canWrite() && !adding && <button type="button" class="btn small" onClick={() => setAdding(true)}>Add note</button>}
+        {target && can('notes') && !adding && <button type="button" class="btn small" onClick={() => setAdding(true)}>Add note</button>}
       </div>
       {!all.length && !adding && <p class="faint small">No notes yet.</p>}
       {all.length > 0 && (

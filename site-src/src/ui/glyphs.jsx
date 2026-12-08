@@ -118,6 +118,20 @@ export const GLYPHS = {
     w: ['M9 2.5h6v3.2H9Z'],
     l: ['M10.5 10h5', 'M10.5 13.5h5', 'M10.5 17h3']
   },
+  // guild banner: a pole with a swallow-tail flag and a gem crest
+  'ui:guild': {
+    c: ['#ffcf7a', '#ff6a3d'],
+    b: ['M4 3h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2Z', 'M6 5h12v15l-6-3.4L6 20Z'],
+    h: ['M6 5h2.2v13.8L6 20Z', 'M4 3h16v1H4Z'],
+    w: ['M12 7.6l2.4 2.9-2.4 2.9-2.4-2.9Z']
+  },
+  // key: ring, shaft and two teeth (the admin Keys page)
+  'ui:key': {
+    c: ['#ffe98a', '#ee9a18'],
+    b: ['M7 7.4a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2Z', 'M11 10.8h10a.9.9 0 0 1 .9.9v.6a.9.9 0 0 1-.9.9H11Z', 'M16.2 13.2h2.2v3.3h-2.2Z', 'M19.6 13.2h2v2.4h-2Z'],
+    h: ['M11 10.8h10.9v1H11Z', 'M7 7.4a4.6 4.6 0 0 0-4.6 4.6h1.6A3 3 0 0 1 7 9Z'],
+    d: ['M7 10.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Z']
+  },
   'block:jukebox': {
     c: ['#ffa3d8', '#ff4583'],
     b: ['M3 9.5h18V19a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19Z', 'M2.6 6.2l17-3.4.6 3-17 3.4Z'],

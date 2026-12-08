@@ -7,7 +7,7 @@ const { BlockRenderer } = require('./renderer')
 const { readMcpr, buildTimeline } = require('./model')
 const { ReplayWorld } = require('./world')
 const { PlayerModel, skinUrl, skinSlim } = require('./players')
-let viewOnly = false // view-only key (whoami.viewer): no clip making
+let viewOnly = false // a site key without "Make clips" (whoami.perms)
 const { Mesher } = require('./mesher')
 const { ItemFactory } = require('./items')
 const { EntityView } = require('./entities')
@@ -1251,7 +1251,7 @@ async function runViewer (tl, details) {
 
   // Clips already made from this game. Milo can delete them.
   let admin = false
-  if (REPLAY_ID && getKey()) fetch(`${BACKEND}/whoami`, { headers: { 'x-admin-key': getKey() } }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.viewer) { viewOnly = true; $('rpClipSave').disabled = true; $('rpClipSave').title = 'View-only key' } if (j && j.admin) { admin = true; loadClips() } }).catch(() => {})
+  if (REPLAY_ID && getKey()) fetch(`${BACKEND}/whoami`, { headers: { 'x-admin-key': getKey() } }).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.perms) && !j.perms.includes('clips')) { viewOnly = true; $('rpClipSave').disabled = true; $('rpClipSave').title = 'Your key can\'t make clips' } if (j && j.admin) { admin = true; loadClips() } }).catch(() => {})
   async function deleteClip (c, btn) {
     if (!btn.classList.contains('is-sure')) { btn.classList.add('is-sure'); btn.textContent = 'Sure?'; setTimeout(() => { btn.classList.remove('is-sure'); btn.textContent = 'Delete' }, 3000); return }
     btn.disabled = true

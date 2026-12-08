@@ -13,6 +13,8 @@ import { ItemIcon } from '../ui/items.jsx';
 import { useAsync } from '../lib/useAsync.js';
 import { PrismDemo } from '../ui/PrismDemo.jsx';
 import { get } from '../lib/api.js';
+import { keyOwner } from '../lib/key.js';
+import { useSignal } from '../lib/signal.js';
 
 const REPO = 'MonsterMilo/prism';
 const REPO_URL = `https://github.com/${REPO}`;
@@ -57,6 +59,20 @@ function size(bytes) {
   if (b >= 1048576) return `${(b / 1048576).toFixed(1)} MB`;
   return `${Math.max(1, Math.round(b / 1024))} KB`;
 }
+// Admin key only: downloads from the site vs the app's own updates, all versions.
+function AdminCount() {
+  const owner = useSignal(keyOwner);
+  const admin = owner === 'admin';
+  const { data } = useAsync(signal => (admin ? get('/site/prism/downloads', { signal, maxAge: 60_000 }).catch(() => null) : Promise.resolve(null)), [admin]);
+  if (!admin || !data) return null;
+  const n = v => Number(v || 0).toLocaleString();
+  return (
+    <p class="dl-admin small" title="Admin only. Installs = downloads minus in-app updates, all versions.">
+      <Icon name="download" /><b>{n(data.installs)}</b> installs<span class="faint">· {n(data.updates)} updates</span>
+    </p>
+  );
+}
+
 function Release({ rel }) {
   const main = rel.assets.find(a => /\.exe$/i.test(a.name));
   return (
@@ -77,6 +93,7 @@ function Release({ rel }) {
         </div>
       ) : <p class="faint">This build has no files yet.</p>}
       <p class="faint small">New versions update in one click from the app.</p>
+      <AdminCount />
     </section>
   );
 }

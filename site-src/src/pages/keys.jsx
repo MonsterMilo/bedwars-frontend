@@ -85,7 +85,7 @@ function Editor({ meta, st, set, disabled }) {
   );
 }
 
-function KeyCard({ k, meta, onSaved, onDeleted }) {
+function KeyCard({ k, meta, onSaved, onDeleted, onNewKey }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(k.name);
   const [st, setSt] = useState(() => fromKey(k));
@@ -102,6 +102,14 @@ function KeyCard({ k, meta, onSaved, onDeleted }) {
       onSaved(doc); setName(doc.name); setSt(fromKey(doc)); setOpen(false); toast('Saved');
     } catch (err) { toast(err.message || 'Couldn\'t save'); } finally { setBusy(false); }
   }
+  async function regen() {
+    setBusy(true);
+    try {
+      const r = await post(`/viewer-keys/${enc(k.id)}/regenerate`, {});
+      const { key, ...doc } = r;
+      onSaved(doc); onNewKey({ name: doc.name, key });
+    } catch (err) { toast(err.message || 'Couldn\'t make a new key'); } finally { setBusy(false); }
+  }
   async function remove() {
     if (!sure) { setSure(true); setTimeout(() => setSure(false), 3000); return; }
     setBusy(true);
@@ -113,7 +121,7 @@ function KeyCard({ k, meta, onSaved, onDeleted }) {
         <span class="tile"><ItemIcon id="ui:key" /></span>
         <div class="kp-who">
           <strong>{k.name}</strong>
-          <span class="faint small"><span class="mono">…{k.hint}</span> · {k.lastUsedAt ? `used ${ago(Date.parse(k.lastUsedAt))}` : 'never used'}</span>
+          <span class="faint small"><span class="mono">…{k.hint}</span>{k.discordName && <> · <span class="kp-discord">@{k.discordName}</span></>} · {k.lastUsedAt ? `used ${ago(Date.parse(k.lastUsedAt))}` : 'never used'}</span>
         </div>
         <span class="chip">{preset ? preset.label : 'Custom'}</span>
         {exp && <span class={`chip ${exp.cls}`}>{exp.text}</span>}
@@ -129,6 +137,7 @@ function KeyCard({ k, meta, onSaved, onDeleted }) {
           </div>
           <Editor meta={meta} st={st} set={setSt} disabled={busy} />
           <div class="kp-row kp-actions">
+            <button type="button" class="btn ghost kp-regen" disabled={busy} onClick={regen} title="The old key stops working"><Icon name="refresh" />New key</button>
             <button type="button" class="btn primary" disabled={busy} onClick={save}>{busy ? 'Saving…' : 'Save'}</button>
             <button type="button" class="btn ghost" disabled={busy} onClick={() => setOpen(false)}>Cancel</button>
           </div>
@@ -207,7 +216,7 @@ function Keys() {
             {!data.keys.length && <p class="faint small">No keys yet.</p>}
             <ul class="kp-list">
               {data.keys.map(k => (
-                <KeyCard key={k.id} k={k} meta={data}
+                <KeyCard key={k.id} k={k} meta={data} onNewKey={m => { setMade(m); scrollTo({ top: 0, behavior: 'smooth' }); }}
                   onSaved={doc => setData({ ...data, keys: data.keys.map(x => (x.id === doc.id ? doc : x)) })}
                   onDeleted={id => setData({ ...data, keys: data.keys.filter(x => x.id !== id) })} />
               ))}

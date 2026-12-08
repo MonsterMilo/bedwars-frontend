@@ -32,3 +32,5 @@
 .kp-actions { justify-content: flex-end; }
 .keys-page code { word-break: break-all; }
 .keys-page .notice .grow { flex: 1; min-width: 0; }
+.kp-discord { color: #a5b4ff; }
+.kp-actions .kp-regen { margin-right: auto; }

@@ -12,7 +12,8 @@
 .kp-group { border: 1px solid var(--line); border-radius: var(--r-m, 12px); padding: 10px 12px 6px; background: color-mix(in srgb, var(--panel-2) 60%, transparent); }
 .kp-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: .9rem; }
 .kp-group h3 .item-icon { width: 18px; height: 18px; }
-.kp-group h3 .faint { margin-left: auto; font-weight: 500; }
+.kp-group h3 .kp-count { margin-left: auto; font-weight: 500; }
+.kp-hint { font-size: .72rem; font-weight: 600; color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); border-radius: 999px; padding: 1px 8px; }
 .kp-perm { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
 .kp-perm:first-of-type { border-top: 0; }
 .kp-perm .cswitch { flex: 1; min-width: 0; }

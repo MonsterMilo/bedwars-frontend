@@ -10,7 +10,7 @@ import { keyOwner } from '../lib/key.js';
 import { useSignal } from '../lib/signal.js';
 import { toast } from '../lib/toast.js';
 import { sweats, addSweat } from './store.js';
-import { statsFromPlayer, indexOf, canWrite, today, personLabel, ROSTER_KEYS, TIERS, tierIndex, gaugeOf } from './model.js';
+import { statsFromPlayer, indexOf, canWrite, isViewerKey, today, personLabel, ROSTER_KEYS, TIERS, tierIndex, gaugeOf } from './model.js';
 import { RosterPicker, FlagPicker, fixed, NoteAuthor } from './ui.jsx';
 import { TagList } from './Tags.jsx';
 import { play, scan } from '../lib/audio.js';
@@ -172,7 +172,7 @@ export function Lookup({ onOpen }) {
                     </div>
                   )}
                 </div>
-              ) : <p class="faint small">Checking your key…</p>}
+              ) : <p class="faint small">{isViewerKey() ? 'View-only key.' : 'Checking your key…'}</p>}
             </div>
           )}
         </div>

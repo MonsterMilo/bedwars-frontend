@@ -60,7 +60,9 @@ export const noteMatches = (s, q) => !!q && notesOf(s).some(x => String(x.text).
 // What the current key may do (the backend checks the same rules).
 const fullAccess = () => !!keyInfo.value.admin;
 const within = (createdAt, days) => days == null || Date.now() - (createdAt ? new Date(createdAt).getTime() : 0) <= days * 86400000;
-export const canWrite = () => !!(siteKey.value && keyOwner.value);
+// View-only keys (friends) see everything but change nothing.
+export const isViewerKey = () => !!keyInfo.value.viewer;
+export const canWrite = () => !!(siteKey.value && keyOwner.value && !isViewerKey());
 export function canRemove(s) {
   if (!canWrite()) return false;
   if (fullAccess()) return true;

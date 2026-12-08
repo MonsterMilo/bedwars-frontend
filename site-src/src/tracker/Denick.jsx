@@ -8,6 +8,8 @@ import { readJson, writeJson } from '../lib/storage.js';
 import { ago } from '../lib/format.js';
 import { search, subtitle, myRequests, sendRequest, REQUEST_LABELS } from './denick.js';
 import { readUrl, writeUrl } from './url.js';
+import { keyInfo } from '../lib/key.js';
+import { useSignal } from '../lib/signal.js';
 import { play, scan } from '../lib/audio.js';
 
 const MODES = [['nick', 'Nick → Owners'], ['player', 'Player → Nicks']];
@@ -94,6 +96,7 @@ export function Denick() {
   const [page, setPage] = useState(1);
   const [ask, setAsk] = useState(null); // nick to prefill, or '' when open
   const [reqs, setReqs] = useState({ requests: [], on: true });
+  const canAsk = reqs.on && !useSignal(keyInfo).viewer; // view-only keys can't ask
   const token = useRef(0);
 
   const loadReqs = () => myRequests().then(r => { setReqs(r); return r; }).catch(() => null);
@@ -140,7 +143,7 @@ export function Denick() {
       <div class="denick-head">
         <Tabs label="Search by" value={mode} onChange={setMode} options={MODES} />
         <span class="grow" />
-        {reqs.on && (
+        {canAsk && (
           <button type="button" class="btn small ghost" onClick={() => openAsk(res && res.mode === 'nick' ? res.query : '')}>
             Ask Milo{fresh > 0 && <span class="count-badge" aria-label={`${fresh} new answer${fresh === 1 ? '' : 's'}`}>{fresh}</span>}
           </button>
@@ -161,7 +164,7 @@ export function Denick() {
             <b>No results for “{res.query}”</b>
             <span class="faint small">{res.partial ? 'Part of the database didn\'t respond, so try again in a bit.' : res.mode === 'nick' ? 'Nobody in the database has been seen using this nick yet.' : 'No nick history found for this player.'}</span>
           </div>
-          {res.mode === 'nick' && !res.partial && reqs.on && <button type="button" class="btn small primary" onClick={() => openAsk(res.query)}>Ask Milo to denick it</button>}
+          {res.mode === 'nick' && !res.partial && canAsk && <button type="button" class="btn small primary" onClick={() => openAsk(res.query)}>Ask Milo to denick it</button>}
         </div>
       )}
 

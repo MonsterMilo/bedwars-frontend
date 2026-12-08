@@ -12,7 +12,7 @@ export async function checkKey() {
   try {
     const who = await get('/whoami', { maxAge: 5 * 60_000 });
     keyOwner.value = who && who.who ? who.who : false;
-    keyInfo.value = who && who.who ? { admin: !!who.admin, editWindowDays: who.editWindowDays, deleteWindowDays: who.deleteWindowDays } : {};
+    keyInfo.value = who && who.who ? { admin: !!who.admin, viewer: !!who.viewer, editWindowDays: who.editWindowDays, deleteWindowDays: who.deleteWindowDays } : {};
   } catch { /* offline: leave it unknown */ }
   return keyOwner.value;
 }
@@ -57,12 +57,13 @@ export function KeyForm({ onDone, autofocus = false }) {
 export function KeyDialog({ open, onClose }) {
   const key = useSignal(siteKey);
   const owner = useSignal(keyOwner);
+  const viewer = !!useSignal(keyInfo).viewer;
   function forget() { setKey(''); toast('Key removed from this browser'); }
   return (
     <Dialog open={open} onClose={onClose} title={key && owner ? 'Your key' : 'Enter your key'} class="key-dialog">
       {key && owner ? (
         <div class="stack">
-          <p class="notice"><Icon name="unlock" /> <span>Unlocked as <strong>{owner}</strong>. Private pages and live stats are on in this browser.</span></p>
+          <p class="notice"><Icon name="unlock" /> <span>Unlocked as <strong>{owner}</strong>{viewer ? ' (view only)' : ''}. Private pages and live stats are on in this browser.</span></p>
           <button class="btn" type="button" onClick={forget}>Remove key from this browser</button>
         </div>
       ) : (

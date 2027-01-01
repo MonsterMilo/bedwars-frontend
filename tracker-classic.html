@@ -36,9 +36,9 @@
       localStorage.setItem("siteTheme", "neon");
       ["hgBloodMoon", "hgPumpkins", "spookyNudge", "seasonTried"].forEach(k => localStorage.removeItem(k));
     }
-    // North Pole stays hidden until December 1 (local time); a saved pick
-    // shows Prism until then and comes back on its own.
-    window.NP_HIDDEN = Date.now() < new Date(2026, 11, 1).getTime();
+    // North Pole only shows in December (local time); a saved pick
+    // shows Prism the rest of the year and comes back on its own.
+    window.NP_HIDDEN = new Date().getMonth() !== 11;
     if (savedTheme === "northpole" && window.NP_HIDDEN) savedTheme = "prism";
     // Nothing saved yet: new visitors start on the default Prism theme.
     window.SAVED_THEME_AT_START = savedTheme || "prism";

@@ -30,8 +30,8 @@
     }
     var theme = 'prism'
     try { theme = localStorage.getItem('siteTheme') || 'prism' } catch (e) {}
-    // North Pole stays hidden until December 1.
-    if (theme === 'northpole' && Date.now() < new Date(2026, 11, 1).getTime()) theme = 'prism'
+    // North Pole only shows in December.
+    if (theme === 'northpole' && new Date().getMonth() !== 11) theme = 'prism'
     var q = /[?&]theme=([a-z]+)/.exec(location.search)
     if (q) theme = q[1]
     if (!FONTS[theme]) theme = 'prism'
@@ -397,7 +397,7 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 <link rel="stylesheet" href="css/pages.css?v=3">
-<script type="module" src="app/nav.js?v=7"></script><!-- the site header; bump v when site-src is rebuilt with header changes -->
+<script type="module" src="app/nav.js?v=8"></script><!-- the site header; bump v when site-src is rebuilt with header changes -->
 
 </head>
 <body>
